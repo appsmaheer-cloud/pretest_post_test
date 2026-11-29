@@ -14,9 +14,19 @@
 
 function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var params = (e && e.parameter) ? e.parameter : {};
+
+  if (params.action === 'live') {
+    var kategori = String(params.kategori || 'DSP V2').trim();
+    var liveData = getLiveLeaderboard_(ss, kategori);
+    return ContentService
+      .createTextOutput(JSON.stringify(liveData))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
   var info = {
     status: 'ok',
-    service: 'Training Database API (Multi-Kategori)',
+    service: 'Training Database API (Multi-Kategori + Live Monitor)',
     spreadsheet: ss.getName(),
     sheets: ss.getSheets().map(function(s) { return s.getName(); }),
     timestamp: new Date().toISOString()
@@ -24,6 +34,112 @@ function doGet(e) {
   return ContentService
     .createTextOutput(JSON.stringify(info, null, 2))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function getLiveLeaderboard_(ss, kategori) {
+  var master = ss.getSheetByName('Master_Training');
+  var categoriesMap = {};
+  var preRows = [];
+  var postRows = [];
+  var byName = {};
+
+  if (master && master.getLastRow() > 1) {
+    var values = master.getRange(2, 1, master.getLastRow() - 1, 10).getValues();
+    values.forEach(function(r) {
+      var ts = r[0];
+      var kat = String(r[1] || '').trim();
+      var mode = String(r[2] || '').trim();
+      var nama = String(r[3] || '').trim();
+      var nip = String(r[4] || '-').trim();
+      var unit = String(r[5] || '-').trim();
+      var skor = Number(r[6] || 0);
+      var benar = Number(r[7] || 0);
+      var total = Number(r[8] || 10);
+      var durasi = Number(r[9] || 0);
+
+      if (!kat || !nama) return;
+      categoriesMap[kat] = true;
+      if (kategori && kategori !== 'ALL' && kat.toLowerCase() !== kategori.toLowerCase()) return;
+
+      var item = {
+        timestamp: ts instanceof Date ? ts.toISOString() : String(ts),
+        kategori: kat,
+        mode: mode,
+        nama: nama,
+        nip: nip,
+        unit: unit,
+        skor: skor,
+        benar: benar,
+        total: total,
+        durasi: durasi
+      };
+
+      var key = nama.toLowerCase();
+      if (!byName[key]) {
+        byName[key] = { nama: nama, unit: unit, pre: null, post: null, preDur: null, postDur: null };
+      }
+      if (unit && unit !== '-') byName[key].unit = unit;
+
+      if (mode.toLowerCase().indexOf('post') !== -1) {
+        postRows.push(item);
+        byName[key].post = skor;
+        byName[key].postDur = durasi;
+      } else {
+        preRows.push(item);
+        byName[key].pre = skor;
+        byName[key].preDur = durasi;
+      }
+    });
+  }
+
+  preRows.sort(function(a, b) { return (b.skor - a.skor) || (a.durasi - b.durasi); });
+  postRows.sort(function(a, b) { return (b.skor - a.skor) || (a.durasi - b.durasi); });
+
+  var rekap = Object.keys(byName).map(function(k) {
+    var x = byName[k];
+    var delta = (x.pre !== null && x.post !== null) ? (x.post - x.pre) : null;
+    return {
+      nama: x.nama,
+      unit: x.unit,
+      pre: x.pre,
+      post: x.post,
+      delta: delta,
+      status: x.post === null ? 'Menunggu Post-Test' : (x.post >= 70 ? 'LULUS' : 'PERLU REVIEW')
+    };
+  });
+  rekap.sort(function(a, b) {
+    var sa = b.post !== null ? b.post : (b.pre !== null ? b.pre : -1);
+    var sb = a.post !== null ? a.post : (a.pre !== null ? a.pre : -1);
+    return sa - sb;
+  });
+
+  var avg = function(arr) {
+    if (!arr.length) return 0;
+    var sum = arr.reduce(function(s, x) { return s + x.skor; }, 0);
+    return Math.round((sum / arr.length) * 10) / 10;
+  };
+
+  var preAvg = avg(preRows);
+  var postAvg = avg(postRows);
+  var categories = Object.keys(categoriesMap);
+  if (categories.indexOf('DSP V2') === -1) categories.unshift('DSP V2');
+
+  return {
+    status: 'ok',
+    kategori: kategori,
+    categories: categories,
+    stats: {
+      preCount: preRows.length,
+      preAvg: preAvg,
+      postCount: postRows.length,
+      postAvg: postAvg,
+      avgDelta: (preRows.length && postRows.length) ? Math.round((postAvg - preAvg) * 10) / 10 : null
+    },
+    pretest: preRows,
+    posttest: postRows,
+    rekap: rekap,
+    updatedAt: new Date().toISOString()
+  };
 }
 
 function doPost(e) {

@@ -196,10 +196,33 @@
     }
 
     .big-title {
-      font-size: 25px;
+      font-size: 22px;
       font-weight: 800;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       line-height: 1.25;
+    }
+
+    .slide-preview-wrap {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .slide-preview {
+      width: 340px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1220px) {
+      .slide-preview-wrap { flex-direction: column; }
+      .slide-preview { width: 100%; max-width: 440px; }
     }
 
     .cue {
@@ -429,15 +452,19 @@
       document.getElementById("btnPrev").disabled = cur === 0;
       document.getElementById("btnNext").disabled = cur === window.SLIDES.length - 1;
 
+      const imgSrc = `slides/slide_${String(s.n).padStart(2, "0")}.jpg`;
       document.getElementById("centerContent").innerHTML = `
         <div class="slide-head">
           <span class="day-badge ${s.day === 2 ? 'd2' : ''}">HARI KE-${s.day}</span>
           <span style="font-size:13px;color:#94A3B8;font-weight:700;">Slide ${s.n} dari ${window.SLIDES.length}</span>
         </div>
         <h1 class="big-title">${s.t}</h1>
-        <div class="cue say">
-          <div class="cue-lbl">🗣️ Kalimat Siap Ucap (Profesional & Santai)</div>
-          <div class="cue-txt">${s.say}</div>
+        <div class="slide-preview-wrap">
+          <img class="slide-preview" src="${imgSrc}" alt="Slide ${s.n}" />
+          <div class="cue say" style="flex:1; margin-bottom:0;">
+            <div class="cue-lbl">🗣️ Kalimat Siap Ucap (Profesional & Santai)</div>
+            <div class="cue-txt">${s.say}</div>
+          </div>
         </div>
         <div class="cue hook">
           <div class="cue-lbl">🎯 Interaksi Peserta (Pustadin · DJPK · Puspensi)</div>

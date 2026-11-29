@@ -148,8 +148,20 @@
       font-size: 20px;
       font-weight: 800;
       line-height: 1.28;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       color: #FFFFFF;
+    }
+
+    .slide-preview {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      margin-bottom: 14px;
+      background: #FFFFFF;
+      display: block;
     }
 
     .cue-box {
@@ -559,12 +571,14 @@
       document.getElementById("btnPrev").disabled = cur === 0;
       document.getElementById("btnNext").disabled = cur === SLIDES.length - 1;
 
+      const imgSrc = `slides/slide_${String(s.n).padStart(2, "0")}.jpg`;
       document.getElementById("cardArea").innerHTML = `
         <div class="slide-meta">
           <span class="day-pill ${s.day === 2 ? 'day2' : ''}">Hari ke-${s.day}</span>
           <span class="slide-num">Slide ${s.n} / ${SLIDES.length}</span>
         </div>
         <h1 class="slide-title">${s.t}</h1>
+        <img class="slide-preview" src="${imgSrc}" alt="Slide ${s.n}" loading="eager" />
 
         <div class="cue-box say">
           <div class="cue-lbl">🗣️ Kalimat Siap Ucap (Profesional & Santai)</div>

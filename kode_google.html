@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kuis DSP V2 · Synxchro × DJPK Kemenkeu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B2241;
+      --navy-2: #15345C;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --amber: #F59E0B;
+      --amber-soft: #FEF3C7;
+      --coral: #E11D48;
+      --coral-soft: #FFE4E6;
+      --blue: #2563EB;
+      --bg: #EEF4F9;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 24px;
+      --shadow: 0 20px 50px rgba(11, 34, 65, 0.11);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 8% 10%, rgba(13, 148, 136, 0.14) 0%, transparent 36%),
+        radial-gradient(circle at 92% 8%, rgba(245, 158, 11, 0.16) 0%, transparent 34%),
+        radial-gradient(circle at 85% 92%, rgba(37, 99, 235, 0.12) 0%, transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 14px 44px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 640px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 6px 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(13, 148, 136, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      line-height: 1.18;
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.2px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sound-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      transition: transform 0.15s ease, border-color 0.2s;
+    }
+
+    .sound-btn:active { transform: scale(0.92); }
+
+    .mode-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .mode-pill.pretest {
+      background: var(--amber-soft);
+      color: #92400E;
+      border: 1.5px solid #FCD34D;
+    }
+
+    .mode-pill.posttest {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1.5px solid #5EEAD4;
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 22px;
+      border: 1px solid rgba(11, 34, 65, 0.06);
+      position: relative;
+      overflow: hidden;
+      animation: cardIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy), var(--teal), var(--amber));
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Mascot & Speech Bubble */
+    .mascot-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .speech-bubble {
+      background: #F1F5F9;
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      border: 1px solid #E2E8F0;
+      text-align: center;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mascot-svg {
+      width: 92px;
+      height: 92px;
+      animation: floaty 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--navy);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      line-height: 1.24;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    /* Mode Switcher */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .mode-btn {
+      border: 2px solid var(--border);
+      background: #F8FAFC;
+      border-radius: 16px;
+      padding: 12px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--muted);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mode-btn .emoji { font-size: 20px; }
+    .mode-btn .desc { font-size: 11px; font-weight: 500; opacity: 0.85; }
+
+    .mode-btn.active-pre {
+      border-color: var(--amber);
+      background: #FFFBEB;
+      color: #92400E;
+      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.16);
+    }
+
+    .mode-btn.active-post {
+      border-color: var(--teal);
+      background: #F0FDFA;
+      color: var(--teal-dark);
+      box-shadow: 0 8px 18px rgba(13, 148, 136, 0.16);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 14px;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .stat-box span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Form */
+    .form-group { margin-bottom: 14px; }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    label span.opt {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1.8px solid #CBD5E1;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: #FFFFFF;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.14);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .q-chip {
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .q-chip:hover, .q-chip.picked {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+
+    .saved-banner {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, opacity 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy), #164E63);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(11, 34, 65, 0.24);
+    }
+
+    .btn-teal {
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(13, 148, 136, 0.28);
+    }
+
+    .btn-ghost {
+      background: #F1F5F9;
+      color: var(--navy);
+    }
+
+    /* Quiz Screen */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .meta-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #F1F5F9;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), #38BDF8);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .q-stage {
+      animation: fadeSlide 0.24s ease;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .q-text {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 15px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      line-height: 1.44;
+    }
+
+    .opt-btn:hover {
+      border-color: #94A3B8;
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .opt-btn.selected {
+      border-color: var(--teal);
+      background: #F0FDFA;
+      color: var(--navy);
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.15);
+      transform: scale(1.01);
+    }
+
+    .opt-key {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #E2E8F0;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .opt-btn.selected .opt-key {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+    }
+
+    .dots-bar {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .dot.answered {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+
+    .dot.current {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      transform: scale(1.08);
+    }
+
+    /* Result / Mini Certificate Card */
+    .cert-box {
+      background: linear-gradient(145deg, #0B2241 0%, #143760 65%, #0F5E63 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .cert-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #CCFBF1;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .score-ring {
+      width: 142px;
+      height: 142px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: conic-gradient(#2DD4BF var(--pct, 0%), rgba(255, 255, 255, 0.16) 0%);
+      position: relative;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .score-ring::before {
+      content: '';
+      position: absolute;
+      inset: 11px;
+      border-radius: 50%;
+      background: #0E2A4D;
+    }
+
+    .score-val {
+      position: relative;
+      font-size: 42px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .score-lbl {
+      position: relative;
+      font-size: 11px;
+      font-weight: 700;
+      color: #94A3B8;
+      margin-top: 4px;
+      letter-spacing: 0.6px;
+    }
+
+    .predikat {
+      font-size: 20px;
+      font-weight: 800;
+      color: #FDE68A;
+      margin-bottom: 4px;
+    }
+
+    .cert-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .cert-unit {
+      font-size: 12.5px;
+      color: #CBD5E1;
+      margin-bottom: 12px;
+    }
+
+    .cert-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 10px 8px;
+    }
+
+    .cert-stats div strong {
+      display: block;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .cert-stats div span {
+      font-size: 10.5px;
+      color: #CBD5E1;
+    }
+
+    .delta-banner {
+      background: linear-gradient(135deg, #FEF3C7, #ECFDF5);
+      border: 1.5px solid #34D399;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .save-status {
+      margin-bottom: 14px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .save-status.ok { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .save-status.warn { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 10px;
+    }
+
+    .review-header h3 {
+      font-size: 15.5px;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-item {
+      border-radius: 15px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.5;
+      border: 1.5px solid var(--border);
+    }
+
+    .review-item.correct { border-color: #6EE7B7; background: #ECFDF5; }
+    .review-item.wrong { border-color: #FDA4AF; background: #FFF1F2; }
+
+    .hidden { display: none !important; }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11.5px;
+      margin-top: 18px;
+      font-weight: 500;
+    }
+
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 22px 16px; border-radius: 20px; }
+      h1 { font-size: 21px; }
+      .q-text { font-size: 15.8px; }
+      .opt-btn { padding: 12px 13px; font-size: 13.5px; }
+      .result-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">⇄</div>
+        <div class="brand-text">
+          <div class="brand-title">Synxchro × DJPK</div>
+          <div class="brand-sub">Training DSP V2</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="soundBtn" class="sound-btn" title="Suara Efek" onclick="toggleSound()">🔊</button>
+        <div id="modePill" class="mode-pill pretest">🚀 Pre-Test</div>
+      </div>
+    </div>
+
+    <!-- SCREEN 1: WELCOME -->
+    <div id="screenStart" class="card">
+      <div class="mascot-row">
+        <div id="mascotBubble" class="speech-bubble">Halo! Siap pemanasan DSP V2? 😄</div>
+        <svg class="mascot-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="28" width="80" height="68" rx="22" fill="#0B2241"/>
+          <rect x="28" y="38" width="64" height="44" rx="14" fill="#CCFBF1"/>
+          <circle cx="46" cy="57" r="6" fill="#0B2241"/>
+          <circle cx="74" cy="57" r="6" fill="#0B2241"/>
+          <circle cx="48" cy="55" r="2.2" fill="#FFFFFF"/>
+          <circle cx="76" cy="55" r="2.2" fill="#FFFFFF"/>
+          <path d="M48 70C53 76 67 76 72 70" stroke="#0D9488" stroke-width="4" stroke-linecap="round"/>
+          <line x1="60" y1="28" x2="60" y2="14" stroke="#0D9488" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="60" cy="12" r="7" fill="#F59E0B"/>
+          <rect x="10" y="50" width="10" height="22" rx="5" fill="#0D9488"/>
+          <rect x="100" y="50" width="10" height="22" rx="5" fill="#0D9488"/>
+        </svg>
+      </div>
+
+      <h1 id="welcomeTitle">Pemanasan DSP V2!</h1>
+      <p id="welcomeSub" class="subtitle">
+        Cek pemahaman awal tentang <b>Data Synchronization Platform (DSP) V2</b> sebelum sesi dimulai. Santai saja, tidak ada hukuman kalau salah 😄
+      </p>
+
+      <div id="modeSwitcher" class="mode-switcher">
+        <button type="button" id="btnModePre" class="mode-btn active-pre" onclick="setMode('pretest')">
+          <span class="emoji">🚀</span>
+          <span>Pre-Test</span>
+          <span class="desc">Sebelum Materi</span>
+        </button>
+        <button type="button" id="btnModePost" class="mode-btn" onclick="setMode('posttest')">
+          <span class="emoji">🏆</span>
+          <span>Post-Test</span>
+          <span class="desc">Sesudah Materi</span>
+        </button>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box"><strong>10 Soal</strong><span>Pilihan Ganda</span></div>
+        <div class="stat-box"><strong>± 5 Menit</strong><span>Santai & Cepat</span></div>
+        <div class="stat-box"><strong>Otomatis</strong><span>Skor & Rekap</span></div>
+      </div>
+
+      <div id="savedBanner" class="saved-banner hidden">
+        <span>✨</span>
+        <span>Data diri Anda otomatis terisi dari sesi sebelumnya agar rekap Pre-Test vs Post-Test cocok!</span>
+      </div>
+
+      <form id="startForm" onsubmit="startQuiz(event)">
+        <div class="form-group">
+          <label for="inpNama">Nama Lengkap *</label>
+          <input id="inpNama" type="text" placeholder="Contoh: Budi Santoso" required autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="inpNip">NIP / Email Kemenkeu <span class="opt">Opsional</span></label>
+          <input id="inpNip" type="text" placeholder="Contoh: 199001012015021001" />
+        </div>
+        <div class="form-group">
+          <label for="inpUnit">Unit Kerja / Instansi *</label>
+          <input id="inpUnit" type="text" placeholder="Pilih cepat di bawah atau ketik manual" required />
+          <div class="quick-chips">
+            <button type="button" class="q-chip" onclick="pickUnit(this, 'Dit. SIPT DJPK')">Dit. SIPT DJPK</button>
+            <button type="button" class="q-chip" onclick="pickUnit(this, 'Dit. DTU DJPK')">Dit. DTU</button>
+            <button type="button" class="q-chip" onclick="pickUnit(this, 'Dit. DTK DJPK')">Dit. DTK</button>
+            <button type="button" class="q-chip" onclick="pickUnit(this, 'Setditjen DJPK')">Setditjen DJPK</button>
+            <button type="button" class="q-chip" onclick="pickUnit(this, 'Pemda / Instansi Lain')">Pemda / Lainnya</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:8px;">
+          Mulai Kuis Sekarang →
+        </button>
+      </form>
+    </div>
+
+    <!-- SCREEN 2: QUIZ -->
+    <div id="screenQuiz" class="card hidden">
+      <div class="quiz-meta">
+        <span id="qCounter" class="meta-pill">Soal 1 / 10</span>
+        <span id="answeredPill" class="meta-pill">0 / 10 terjawab</span>
+        <span id="timerLabel" class="meta-pill">⏱️ 00:00</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill" style="width: 10%;"></div>
+      </div>
+
+      <div id="qStage" class="q-stage">
+        <div id="qTopic" class="q-badge">Konsep DSP</div>
+        <div id="qText" class="q-text"></div>
+        <div id="optionsWrap" class="options"></div>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" id="btnPrev" class="btn btn-ghost" onclick="prevQ()">← Kembali</button>
+        <button type="button" id="btnNext" class="btn btn-teal" onclick="nextQ()">Lanjut →</button>
+      </div>
+
+      <div id="dotsBar" class="dots-bar"></div>
+    </div>
+
+    <!-- SCREEN 3: RESULT -->
+    <div id="screenResult" class="card hidden">
+      <div class="cert-box">
+        <div id="certTag" class="cert-tag">HASIL PRE-TEST · TRAINING DSP V2</div>
+        <div class="score-ring" id="scoreRing">
+          <div class="score-val" id="scoreVal">0</div>
+          <div class="score-lbl">NILAI AKHIR</div>
+        </div>
+        <div id="predikatText" class="predikat">Mantap!</div>
+        <div id="certName" class="cert-name">Peserta</div>
+        <div id="certUnit" class="cert-unit">DJPK Kemenkeu</div>
+        <div class="cert-stats">
+          <div><strong id="stBenar">0/10</strong><span>Jawaban Benar</span></div>
+          <div><strong id="stDurasi">0 dtk</strong><span>Waktu</span></div>
+          <div><strong id="stTanggal">-</strong><span>Tanggal</span></div>
+        </div>
+      </div>
+
+      <div id="deltaBanner" class="delta-banner hidden"></div>
+
+      <div id="saveStatus" class="save-status warn">⏳ Sedang mengirim nilai ke Google Sheets...</div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-teal" onclick="copySummary()">📋 Salin Hasil</button>
+        <button type="button" class="btn btn-ghost" onclick="resetAll()">🔄 Kembali Awal</button>
+      </div>
+
+      <div id="reviewSection" class="hidden">
+        <div class="review-header">
+          <h3>📖 Pembahasan Kunci Jawaban</h3>
+        </div>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Materi Training DSP V2 · Synxchro × Direktorat Jenderal Perimbangan Keuangan (DJPK)
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI GOOGLE SHEETS (ISI SETELAH DEPLOY GOOGLE APPS SCRIPT)
+    // Jika di-host di GitHub Pages, tempel URL Web App Google Apps Script di sini:
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "";
+
+    const QUESTIONS = [
+      {
+        topic: "Pengenalan & Keamanan DSP",
+        q: "Sebelum data APBD atau transaksi Pemda dikirim lewat jaringan publik ke Master DJPK, mekanisme keamanan dan keandalan apa yang diterapkan DSP?",
+        opts: [
+          "Data dikirim polos (plain text) dan diulang dari awal bila internet terputus",
+          "Data dikompres, dienkripsi asimetrik minimal 1024-bit (RSA-1024), dan mendukung Auto Resume",
+          "Data diunggah manual ke folder berbagi lalu dipindahkan lewat email",
+          "Data hanya bisa dikirim melalui jaringan kabel lokal (LAN) tanpa enkripsi"
+        ],
+        ans: 1,
+        exp: "DSP mengompres dan mengenkripsi data dengan enkripsi asimetrik minimal 1024-bit (RSA-1024), dioptimasi untuk WAN, dan punya Auto Resume bila koneksi putus."
+      },
+      {
+        topic: "Arsitektur DSP V2",
+        q: "Manakah yang merupakan 4 komponen BARU tambahan pada arsitektur DSP V2 dibandingkan DSP V1 (Tahap 1)?",
+        opts: [
+          "Agent, Master, HSQL, dan Console Windows",
+          "Dashboard (Front End), PostgreSQL, API Front End, dan Keycloak",
+          "Oracle DB, Power BI, SIPD RI, dan Firewall",
+          "Excel Driver, CSV Driver, FTP Server, dan Scheduler"
+        ],
+        ans: 1,
+        exp: "Di DSP V2 ditambahkan 4 komponen baru: Dashboard (Front End), PostgreSQL (penyimpan status), API Front End (untuk aplikasi eksternal), dan Keycloak (manajemen pengguna)."
+      },
+      {
+        topic: "Perbedaan Tahap 1 (V1) vs Tahap 2 (V2)",
+        q: "Saat beralih dari DSP V1 ke DSP V2, hal apa yang TETAP SAMA sehingga pengalaman dari Tahap 1 masih berlaku?",
+        opts: [
+          "Konfigurasi tetap dilakukan langsung di Console Master tanpa Dashboard",
+          "Jumlah menu tetap 5 menu (Schema, Network, Jobs, Scheduler, Node)",
+          "Master/core, Agent di sisi sumber (Pemda), serta transfer terkompresi, terenkripsi RSA-1024, dan auto resume",
+          "Status job dan node tetap hanya tersimpan lokal di HSQL Master"
+        ],
+        ans: 2,
+        exp: "Master/core, Agent di sisi sumber, serta mekanisme transfer (kompresi, RSA-1024, auto resume) tetap sama seperti V1. Perbedaannya ada di lapisan frontend dan cara konfigurasi."
+      },
+      {
+        topic: "Proses Bisnis DJPK",
+        q: "Pada arsitektur integrasi SIKD DJPK, Master DATASIKD menarik data DTH 1, DTH 2, dan Jurnal. Sementara itu, data APBD, KUA-PPAS, dan RKPD ditarik melalui...",
+        opts: [
+          "SYNCSIKD",
+          "Keycloak",
+          "HSQL Lokal",
+          "Menu Config"
+        ],
+        ans: 0,
+        exp: "Di arsitektur DJPK: DATASIKD menangani DTH 1, DTH 2, dan Jurnal; sedangkan SYNCSIKD menangani APBD, KUA-PPAS, dan RKPD (termasuk dari SIPD Kemendagri)."
+      },
+      {
+        topic: "Menu Connection",
+        q: "Di DSP V2, pengaturan sumber dan target data dipisahkan ke menu Connection (tidak lagi menyatu di form Network seperti V1). Apa manfaat utamanya?",
+        opts: [
+          "Koneksi database tidak memerlukan username dan password",
+          "Connection dibuat sekali dan bisa dipakai ulang (reusable) di banyak Job",
+          "Connection otomatis membuat tabel baru tanpa perlu Schema",
+          "Setiap Job wajib membuat Connection baru yang berbeda"
+        ],
+        ans: 1,
+        exp: "Di DSP V2, Connection dibuat sekali dan dapat dipakai ulang di banyak Job, serta dilengkapi fitur Test Connection, Console (mis. select 1), dan Duplicate."
+      },
+      {
+        topic: "Alur Kerja Konfigurasi",
+        q: "Urutan langkah kerja yang tepat untuk membangun proses sinkronisasi data otomatis di DSP V2 adalah...",
+        opts: [
+          "Job → Scheduler → Schema → Connection → Pantau",
+          "Connection → Schema / Schema Group → Job → Scheduler → Pantau di Dashboard & Activity",
+          "Activity → Config → Nodes → Job → Connection",
+          "Scheduler → Connection → Nodes → Schema → Config"
+        ],
+        ans: 1,
+        exp: "Alur kerja DSP V2: 1) Siapkan Connection sumber & target, 2) Buat Schema/Group, 3) Gabungkan menjadi Job, 4) Pasang Scheduler (opsional), 5) Pantau di Dashboard, Job Statistic, & Activity."
+      },
+      {
+        topic: "Menu Schema",
+        q: "Kita membuat Schema transaksi belanja harian (DTH 1) agar data sebelumnya di tabel target TIDAK terhapus, melainkan diperbarui berdasarkan kolom no_sp2d. Setting yang benar adalah...",
+        opts: [
+          "Truncate = Yes, Update Key = kosong",
+          "Truncate = No, Update Key = no_sp2d",
+          "Truncate = Yes, Update Key = CURRENT_DATE",
+          "Truncate = No, Target Table dikosongkan"
+        ],
+        ans: 1,
+        exp: "Truncate = No menjaga data lama di target tidak dikosongkan, sementara Update Key = no_sp2d menjadi kunci pembaruan data agar tidak duplikat."
+      },
+      {
+        topic: "Opsi File CSV",
+        q: "Sebuah file dth1_harian.csv memiliki baris pertama 'kode_pemda;tgl_sp2d;nilai' dan baris data '\"3201\";\"2026-11-02\";\"1500000\"'. Opsi CSV yang harus dipilih di Connection adalah...",
+        opts: [
+          "CSV Header: No CSV Header, Separator: Comma (,), Quoter: Single Quote",
+          "CSV Header: Present, Separator: Semicolon (;), Quoter: Double Quote",
+          "CSV Header: Present, Separator: Tab, Quoter: No Quote",
+          "CSV Header: No CSV Header, Separator: Pipe (|), Quoter: Double Quote"
+        ],
+        ans: 1,
+        exp: "Baris pertama berisi nama kolom (Present), dipisahkan titik koma (Semicolon ;), dan setiap nilai diapit tanda kutip ganda (Double Quote)."
+      },
+      {
+        topic: "Menu Scheduler (CRON)",
+        q: "Format CRON di DSP V2 adalah 'Detik Menit Jam Tanggal Bulan Hari' (salah satu kolom Tanggal atau Hari wajib '?'). Arti ekspresi '0 30 02 ? * *' adalah...",
+        opts: [
+          "Setiap 30 menit pada tanggal 2",
+          "Setiap hari pukul 02:30",
+          "Setiap hari Senin pukul 02:30",
+          "Setiap tanggal 30 bulan Februari"
+        ],
+        ans: 1,
+        exp: "Detik=0, Menit=30, Jam=02, Tanggal=?, Bulan=*, Hari=* berarti berjalan otomatis setiap hari pukul 02:30 (di luar jam sibuk)."
+      },
+      {
+        topic: "Hal Penting & Troubleshooting",
+        q: "Manakah pernyataan yang BENAR mengenai aturan penting dan troubleshooting saat praktik DSP V2?",
+        opts: [
+          "Data Connection atau Job yang terhapus bisa dikembalikan dari Recycle Bin",
+          "Nama Job dan nama Scheduler bisa diganti kapan saja lewat menu Edit",
+          "Saat login training Frontend hapus centang 'Sign in with OTP', dan selalu cek Diagram sebelum menghapus karena penghapusan bersifat permanen",
+          "Jika jumlah baris target lebih banyak dari sumber, berarti password database salah"
+        ],
+        ans: 2,
+        exp: "Penghapusan di DSP V2 bersifat permanen (cek Diagram dulu), nama Job & Scheduler tidak bisa diubah setelah dibuat, dan saat login training wajib hapus centang 'Sign in with OTP'."
+      }
+    ];
+
+    let mode = "pretest";
+    let currentIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let userData = {};
+    let startTime = null;
+    let timerInterval = null;
+    let soundOn = true;
+    let lastResultSummary = "";
+
+    // Subtle Web Audio API feedback
+    function playTone(freq, dur, type = "sine", vol = 0.06) {
+      if (!soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById("soundBtn").textContent = soundOn ? "🔊" : "🔇";
+      if (soundOn) playTone(560, 0.09);
+    }
+
+    function pickUnit(btn, val) {
+      document.getElementById("inpUnit").value = val;
+      document.querySelectorAll(".q-chip").forEach(c => c.classList.remove("picked"));
+      btn.classList.add("picked");
+      playTone(480, 0.07);
+    }
+
+    // Restore saved participant info for seamless Pre-Test -> Post-Test matching
+    function restoreIdentity() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("dspv2_user") || "null");
+        if (saved && saved.nama) {
+          document.getElementById("inpNama").value = saved.nama;
+          if (saved.nip && saved.nip !== "-") document.getElementById("inpNip").value = saved.nip;
+          if (saved.unit) document.getElementById("inpUnit").value = saved.unit;
+          document.getElementById("savedBanner").classList.remove("hidden");
+        }
+      } catch (_) {}
+    }
+
+    function applyModeParam(m) {
+      m = (m || "").toLowerCase();
+      if (m === "posttest" || m === "post") {
+        setMode("posttest");
+        document.getElementById("modeSwitcher").classList.add("hidden");
+      } else if (m === "pretest" || m === "pre") {
+        setMode("pretest");
+        document.getElementById("modeSwitcher").classList.add("hidden");
+      } else {
+        setMode("pretest");
+      }
+    }
+
+    (function initApp() {
+      restoreIdentity();
+      if (typeof google !== "undefined" && google.script && google.script.url) {
+        google.script.url.getLocation(function(loc) {
+          applyModeParam(loc && loc.parameter ? loc.parameter.mode : "");
+        });
+      } else {
+        const params = new URLSearchParams(window.location.search);
+        applyModeParam(params.get("mode"));
+      }
+    })();
+
+    function setMode(newMode) {
+      mode = newMode;
+      const pill = document.getElementById("modePill");
+      const title = document.getElementById("welcomeTitle");
+      const sub = document.getElementById("welcomeSub");
+      const bubble = document.getElementById("mascotBubble");
+      const bPre = document.getElementById("btnModePre");
+      const bPost = document.getElementById("btnModePost");
+
+      if (mode === "pretest") {
+        pill.className = "mode-pill pretest";
+        pill.textContent = "🚀 Pre-Test";
+        bubble.textContent = "Halo! Siap pemanasan DSP V2? 😄";
+        title.textContent = "Pemanasan DSP V2!";
+        sub.innerHTML = "Cek pemahaman awal tentang <b>Data Synchronization Platform (DSP) V2</b> sebelum sesi dimulai. Santai saja, nilainya buat pemetaan kelas kok 😄";
+        bPre.className = "mode-btn active-pre";
+        bPost.className = "mode-btn";
+      } else {
+        pill.className = "mode-pill posttest";
+        pill.textContent = "🏆 Post-Test";
+        bubble.textContent = "Waktunya raih nilai 100 di Post-Test! 🔥";
+        title.textContent = "Tantangan Akhir DSP V2!";
+        sub.innerHTML = "Buktikan Bapak/Ibu sudah menguasai <b>DSP V2 (Synxchro × DJPK)</b>! Pembahasan kunci jawaban lengkap langsung tampil setelah selesai 🎯";
+        bPre.className = "mode-btn";
+        bPost.className = "mode-btn active-post";
+      }
+    }
+
+    function startQuiz(e) {
+      e.preventDefault();
+      userData = {
+        nama: document.getElementById("inpNama").value.trim(),
+        nip: document.getElementById("inpNip").value.trim() || "-",
+        unit: document.getElementById("inpUnit").value.trim()
+      };
+      try { localStorage.setItem("dspv2_user", JSON.stringify(userData)); } catch (_) {}
+
+      answers = new Array(QUESTIONS.length).fill(null);
+      currentIdx = 0;
+      startTime = Date.now();
+      playTone(520, 0.1);
+
+      document.getElementById("screenStart").classList.add("hidden");
+      document.getElementById("screenQuiz").classList.remove("hidden");
+
+      startTimer();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        const sec = Math.floor((Date.now() - startTime) / 1000);
+        const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+        const ss = String(sec % 60).padStart(2, "0");
+        document.getElementById("timerLabel").textContent = `⏱️ ${mm}:${ss}`;
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      const answeredCount = answers.filter(a => a !== null).length;
+
+      document.getElementById("qCounter").textContent = `Soal ${currentIdx + 1} / ${QUESTIONS.length}`;
+      document.getElementById("answeredPill").textContent = `${answeredCount} / ${QUESTIONS.length} terjawab`;
+      document.getElementById("progressFill").style.width = `${((currentIdx + 1) / QUESTIONS.length) * 100}%`;
+
+      const stage = document.getElementById("qStage");
+      stage.classList.remove("q-stage");
+      void stage.offsetWidth;
+      stage.classList.add("q-stage");
+
+      document.getElementById("qTopic").textContent = `📌 ${q.topic}`;
+      document.getElementById("qText").textContent = q.q;
+
+      const wrap = document.getElementById("optionsWrap");
+      wrap.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      q.opts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn" + (answers[currentIdx] === i ? " selected" : "");
+        btn.innerHTML = `<span class="opt-key">${letters[i]}</span><span>${opt}</span>`;
+        btn.onclick = () => {
+          answers[currentIdx] = i;
+          playTone(620, 0.08, "triangle", 0.05);
+          renderQuestion();
+        };
+        wrap.appendChild(btn);
+      });
+
+      document.getElementById("btnPrev").disabled = currentIdx === 0;
+      const btnNext = document.getElementById("btnNext");
+      btnNext.textContent = currentIdx === QUESTIONS.length - 1 ? "Kirim & Lihat Nilai 🎉" : "Lanjut →";
+
+      renderDots();
+    }
+
+    function renderDots() {
+      const bar = document.getElementById("dotsBar");
+      bar.innerHTML = "";
+      QUESTIONS.forEach((_, i) => {
+        const d = document.createElement("button");
+        d.type = "button";
+        d.textContent = i + 1;
+        d.className = "dot" + (i === currentIdx ? " current" : (answers[i] !== null ? " answered" : ""));
+        d.onclick = () => { currentIdx = i; renderQuestion(); };
+        bar.appendChild(d);
+      });
+    }
+
+    function prevQ() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    }
+
+    function nextQ() {
+      if (currentIdx < QUESTIONS.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        const unanswered = answers.findIndex(a => a === null);
+        if (unanswered !== -1) {
+          playTone(260, 0.14, "sawtooth", 0.04);
+          alert(`Masih ada soal yang belum dijawab (Soal nomor ${unanswered + 1}). Yuk lengkapi dulu!`);
+          currentIdx = unanswered;
+          renderQuestion();
+          return;
+        }
+        finishQuiz();
+      }
+    }
+
+    // Desktop keyboard support
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("screenQuiz").classList.contains("hidden")) return;
+      const k = e.key.toLowerCase();
+      if (["a", "b", "c", "d"].includes(k)) {
+        answers[currentIdx] = ["a", "b", "c", "d"].indexOf(k);
+        playTone(620, 0.07, "triangle", 0.05);
+        renderQuestion();
+      } else if (e.key === "ArrowRight") {
+        nextQ();
+      } else if (e.key === "ArrowLeft") {
+        prevQ();
+      }
+    });
+
+    function animateScore(target) {
+      const el = document.getElementById("scoreVal");
+      const ring = document.getElementById("scoreRing");
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(target / 28));
+      const iv = setInterval(() => {
+        cur = Math.min(target, cur + step);
+        el.textContent = cur;
+        ring.style.setProperty("--pct", `${cur}%`);
+        if (cur >= target) clearInterval(iv);
+      }, 22);
+    }
+
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      const durationSec = Math.max(1, Math.floor((Date.now() - startTime) / 1000));
+
+      let benar = 0;
+      const letters = ["A", "B", "C", "D"];
+      const detailJawaban = QUESTIONS.map((q, i) => {
+        const isCorrect = answers[i] === q.ans;
+        if (isCorrect) benar++;
+        return `${letters[answers[i]]}${isCorrect ? "✓" : "✗"}`;
+      });
+
+      const skor = Math.round((benar / QUESTIONS.length) * 100);
+      const modeLabel = mode === "pretest" ? "Pre-Test" : "Post-Test";
+
+      document.getElementById("screenQuiz").classList.add("hidden");
+      document.getElementById("screenResult").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      document.getElementById("certTag").textContent = `HASIL ${modeLabel.toUpperCase()} · TRAINING DSP V2`;
+      document.getElementById("certName").textContent = userData.nama;
+      document.getElementById("certUnit").textContent = userData.unit;
+      document.getElementById("stBenar").textContent = `${benar}/${QUESTIONS.length}`;
+      document.getElementById("stDurasi").textContent = `${durationSec} dtk`;
+      document.getElementById("stTanggal").textContent = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short" });
+
+      animateScore(skor);
+
+      let predikat = "";
+      if (skor >= 90) {
+        predikat = "Sultan Data SIKD! 🏆";
+        launchConfetti();
+        playTone(784, 0.22);
+      } else if (skor >= 70) {
+        predikat = "Analis Fiskal Tangguh! 💪";
+        launchConfetti();
+        playTone(660, 0.18);
+      } else if (mode === "pretest") {
+        predikat = "Pemanasan Sukses! 🌱";
+        playTone(520, 0.14);
+      } else {
+        predikat = "Pejuang Integrasi Data! 💡";
+        playTone(440, 0.14);
+      }
+      document.getElementById("predikatText").textContent = predikat;
+
+      // Save Pre-Test score locally to show personal improvement on Post-Test
+      const deltaEl = document.getElementById("deltaBanner");
+      try {
+        if (mode === "pretest") {
+          localStorage.setItem("dspv2_pretest_score", String(skor));
+          deltaEl.classList.add("hidden");
+        } else {
+          const pre = localStorage.getItem("dspv2_pretest_score");
+          if (pre !== null) {
+            const diff = skor - Number(pre);
+            const sign = diff >= 0 ? `+${diff}` : `${diff}`;
+            deltaEl.textContent = `📈 Progres Anda: Pre-Test ${pre} → Post-Test ${skor} (${sign} poin!)`;
+            deltaEl.classList.remove("hidden");
+          } else {
+            deltaEl.classList.add("hidden");
+          }
+        }
+      } catch (_) {}
+
+      lastResultSummary = `${modeLabel} DSP V2 (Synxchro × DJPK)\nNama: ${userData.nama}\nUnit: ${userData.unit}\nNilai: ${skor}/100 (${benar}/${QUESTIONS.length} benar)\nPredikat: ${predikat}`;
+
+      // Show answer key explanation on Post-Test only
+      const revSec = document.getElementById("reviewSection");
+      if (mode === "posttest") {
+        revSec.classList.remove("hidden");
+        const revList = document.getElementById("reviewList");
+        revList.innerHTML = "";
+        QUESTIONS.forEach((q, i) => {
+          const ok = answers[i] === q.ans;
+          const div = document.createElement("div");
+          div.className = "review-item " + (ok ? "correct" : "wrong");
+          div.innerHTML = `
+            <div style="font-weight:800; margin-bottom:4px;">${ok ? "✅" : "❌"} Soal ${i + 1}: ${q.topic}</div>
+            <div style="margin-bottom:4px;"><b>Jawaban benar:</b> ${letters[q.ans]}. ${q.opts[q.ans]}</div>
+            <div style="color:#475569;">${q.exp}</div>
+          `;
+          revList.appendChild(div);
+        });
+      } else {
+        revSec.classList.add("hidden");
+      }
+
+      const payload = {
+        mode: modeLabel,
+        nama: userData.nama,
+        nip: userData.nip,
+        unit: userData.unit,
+        skor: skor,
+        benar: benar,
+        total: QUESTIONS.length,
+        durasi: durationSec,
+        jawaban: detailJawaban
+      };
+
+      submitToGoogleSheets(payload);
+    }
+
+    function copySummary() {
+      if (!lastResultSummary) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastResultSummary).then(() => {
+          alert("✅ Ringkasan hasil berhasil disalin!");
+        });
+      } else {
+        alert(lastResultSummary);
+      }
+    }
+
+    function submitToGoogleSheets(payload) {
+      const st = document.getElementById("saveStatus");
+
+      if (typeof google !== "undefined" && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(() => {
+            st.className = "save-status ok";
+            st.textContent = "✅ Nilai berhasil tersimpan otomatis ke Google Sheets!";
+          })
+          .withFailureHandler((err) => {
+            st.className = "save-status warn";
+            st.textContent = "⚠️ Gagal menyimpan ke Google Sheets: " + (err.message || err);
+          })
+          .simpanHasilKuis(payload);
+        return;
+      }
+
+      if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith("http")) {
+        fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        })
+          .then(() => {
+            st.className = "save-status ok";
+            st.textContent = "✅ Nilai berhasil dikirim ke Google Sheets!";
+          })
+          .catch(() => {
+            st.className = "save-status warn";
+            st.textContent = "⚠️ Koneksi bermasalah. Screenshot Kartu Hasil di atas sebagai bukti nilai ya!";
+          });
+      } else {
+        st.className = "save-status warn";
+        st.textContent = "ℹ️ Mode Uji Coba (GOOGLE_SCRIPT_URL belum diisi). Isi URL Google Apps Script di index.html agar otomatis masuk Google Sheets.";
+      }
+    }
+
+    function resetAll() {
+      document.getElementById("screenResult").classList.add("hidden");
+      document.getElementById("screenStart").classList.remove("hidden");
+      restoreIdentity();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#0D9488", "#F59E0B", "#3B82F6", "#F43F5E", "#10B981", "#FDE047"];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.5,
+        w: 8 + Math.random() * 6,
+        h: 5 + Math.random() * 5,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: 3.2 + Math.random() * 4.2,
+        vx: (Math.random() - 0.5) * 3.5,
+        rot: Math.random() * 360
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 6;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 120) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>

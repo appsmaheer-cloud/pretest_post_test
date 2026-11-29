@@ -1044,10 +1044,12 @@
 
   <script>
     // =========================================================================
-    // ENDPOINT GOOGLE APPS SCRIPT (TERHUBUNG KE GOOGLE SHEETS RESMI ANDA)
+    // ENDPOINT GOOGLE APPS SCRIPT & KATEGORI TRAINING (MULTI-KATEGORI DATABASE)
     // =========================================================================
     const GOOGLE_SCRIPT_URL =
       "https://script.google.com/macros/s/AKfycbzdk6DssBXG--ocHzDouuseVG5BIAaDF1WY2OdFHGy-qXXJvRdXW3CFbm0BFCEH3kvq/exec";
+    const TRAINING_CATEGORY =
+      new URLSearchParams(window.location.search).get("kategori") || "DSP V2";
 
     const QUESTIONS = [
       {
@@ -1503,6 +1505,7 @@
       }
 
       const payload = {
+        kategori: TRAINING_CATEGORY,
         mode: modeLabel,
         nama: userData.nama,
         nip: userData.nip,

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Contekan HP Trainer · DSP V2 (39 Slide)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #071222;
+      --card: #0F2038;
+      --card-2: #152B49;
+      --border: rgba(255, 255, 255, 0.11);
+      --teal: #2DD4BF;
+      --gold: #FBBF24;
+      --blue: #60A5FA;
+      --rose: #FB7185;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --fs: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 92px;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 18, 34, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      max-width: 640px;
+      margin: 0 auto 8px;
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--teal);
+      letter-spacing: 0.2px;
+    }
+
+    .top-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .mini-btn.sos {
+      background: rgba(251, 113, 133, 0.18);
+      border-color: rgba(251, 113, 133, 0.45);
+      color: #FDA4AF;
+    }
+
+    .jump-row {
+      display: flex;
+      gap: 8px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    select {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 11px;
+    }
+
+    /* Main Cue Card */
+    .main {
+      width: 100%;
+      max-width: 640px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      flex: 1;
+    }
+
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .day-pill {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .day-pill.day2 {
+      background: rgba(45, 212, 191, 0.16);
+      color: var(--teal);
+      border-color: rgba(45, 212, 191, 0.35);
+    }
+
+    .slide-num {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .slide-title {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 14px;
+      color: #FFFFFF;
+    }
+
+    .cue-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .cue-box.say { border-left: 4px solid var(--teal); }
+    .cue-box.hook { border-left: 4px solid var(--gold); }
+    .cue-box.note { border-left: 4px solid var(--blue); }
+
+    .cue-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cue-box.say .cue-lbl { color: var(--teal); }
+    .cue-box.hook .cue-lbl { color: var(--gold); }
+    .cue-box.note .cue-lbl { color: var(--blue); }
+
+    .cue-body {
+      font-size: var(--fs);
+      line-height: 1.62;
+      color: #E2E8F0;
+      white-space: pre-line;
+    }
+
+    .cue-body b { color: #FFFFFF; }
+
+    /* Fixed Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: rgba(7, 18, 34, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px 14px;
+    }
+
+    .nav-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-btn.prev {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .nav-btn.next {
+      background: linear-gradient(135deg, #0D9488, #0284C7);
+      color: #FFFFFF;
+    }
+
+    .nav-btn:disabled { opacity: 0.35; }
+
+    /* SOS Modal for Penguji */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(3, 8, 18, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 620px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background: #0F2038;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 20px 18px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 { font-size: 17px; color: #FDA4AF; }
+
+    .sos-item {
+      background: #152B49;
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #E2E8F0;
+    }
+
+    .sos-item strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-row">
+      <div class="brand">📱 Contekan HP Trainer · DSP V2</div>
+      <div class="top-btns">
+        <button class="mini-btn" onclick="adjFont(-1)">A-</button>
+        <button class="mini-btn" onclick="adjFont(1)">A+</button>
+        <button class="mini-btn sos" onclick="toggleSos(true)">🛡️ Jurus Penguji</button>
+      </div>
+    </div>
+    <div class="jump-row">
+      <select id="slideSelect" onchange="goTo(Number(this.value))"></select>
+    </div>
+  </header>
+
+  <main class="main" id="cardArea"></main>
+
+  <footer class="bottom-nav">
+    <div class="nav-inner">
+      <button id="btnPrev" class="nav-btn prev" onclick="step(-1)">← Slide Sebelum</button>
+      <button id="btnNext" class="nav-btn next" onclick="step(1)">Slide Berikut →</button>
+    </div>
+  </footer>
+
+  <!-- SOS MODAL: JURUS PENGUJI -->
+  <div id="sosModal" class="modal-bg" onclick="if(event.target===this) toggleSos(false)">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🛡️ Jurus Cepat Jawab Penguji</h2>
+        <button class="mini-btn" onclick="toggleSos(false)">✕ Tutup</button>
+      </div>
+      <div class="sos-item">
+        <strong>1. Puspensi: "Kenapa nggak coding Python/ETL sendiri?"</strong>
+        "Betul Pak, untuk 1–2 DB coding sendiri gampang. Tantangan DJPK itu ratusan Pemda dengan DB & internet beragam. DSP sudah siap pakai: Agent ringan, enkripsi RSA-1024, Auto Resume, dan di V2 ada <b>API Front End</b> — justru bantu developer Puspensi langsung konsumsi tanpa bikin connector satu-satu."
+      </div>
+      <div class="sos-item">
+        <strong>2. Pustadin: "Jaminan data nggak dobel & Master nggak jebol?"</strong>
+        "Biar nggak dobel: pakai <b>Truncate = No + Update Key (no_sp2d)</b> dan cek Console <b>SELECT COUNT(*)</b>. Soal Master: justru di V2 status dipindah ke <b>PostgreSQL</b> terpisah agar HSQL Master tetap ringan fokus tarik data."
+      </div>
+      <div class="sos-item">
+        <strong>3. DJPK: "Kemarin trainer pertama bilangnya beda..."</strong>
+        "Terima kasih infonya Bu/Pak, bagus sekali detailnya diperhatikan. Izin saya catat ya agar saya sinkronkan langsung dengan trainer pertama, nanti hasil konfirmasinya kita share ke grup kelas."
+      </div>
+      <div class="sos-item">
+        <strong>4. Pertanyaan Super Teknis di Luar Slide (Parking Lot)</strong>
+        "Pertanyaan level arsitek nih Pak, keren! Izin saya catat di <b>Parking Lot</b> ya agar saya konfirmasi ke tim core Synxchro — lebih baik 100% akurat daripada saya mengira-ngira. Kita lanjut dulu ya supaya sesi praktik tidak terpotong."
+      </div>
+      <div class="sos-item">
+        <strong>5. Teknik Lempar Bola (Biar Kelas Interaktif)</strong>
+        Puspensi nanya bisnis? Lempar ke DJPK: <i>"Kalau dari kebutuhan pelaporan DJPK gimana Pak/Bu?"</i><br/>
+        DJPK nanya kualitas tabel? Lempar ke Pustadin!
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sinkron 100% dengan Materi_Training_DSP_V2_Clean_QR.pptx (39 Slide)
+    const SLIDES = [
+      { n: 1, day: 1, t: "Cover · Data Synchronization Platform (DSP) V2",
+        say: "\"Selamat pagi Bapak/Ibu. Hari ini saya menggantikan rekan trainer pertama yang berhalangan. Kabar baiknya, DSP V2 ini adalah kelanjutan langsung dari Tahap 1 — mesin intinya tetap sama, tapi kokpitnya sekarang jauh lebih modern, cepat dipantau, dan ramah audit.\"",
+        hook: "Ice-Breaking 3 Kubu: \"Biar seru nih, yang dari Pustadin angkat tangan dong? DJPK mana? Puspensi? Wah lengkap! Jadi kita lihat DSP V2 dari 3 kacamata sekaligus: data, user, dan developer!\"",
+        note: "Senyum santai, intonasi tenang, jangan terburu-buru." },
+
+      { n: 2, day: 1, t: "Pre-Test DSP V2 (Hari ke-1 · QR Code)",
+        say: "\"Sebelum masuk materi, yuk kita pemanasan dulu 5 menit lewat Pre-Test. Silakan scan QR di layar pakai kamera HP. Santai saja, tidak ada hukuman kalau salah — justru jadi patokan kenaikan skor kita di Post-Test Hari ke-2 besok.\"",
+        hook: "Ingatkan peserta: \"Isi Nama Lengkap yang konsisten ya Pak/Bu, nanti di HP otomatis diingat untuk Post-Test besok!\"",
+        note: "Sambil peserta mengerjakan, Anda bisa buka https://training.maheerapps.my.id/live.html untuk melihat skor masuk secara LIVE!" },
+
+      { n: 3, day: 1, t: "Agenda & Tujuan Training",
+        say: "\"Selama 2 hari ke depan kita bahas 5 agenda: Pengenalan DSP, Komponen & Arsitektur V2 beserta perbedaannya dari V1, pengenalan 9 Menu DSP V2, praktik hands-on langkah demi langkah, dan Troubleshooting serta hal penting operasional.\"",
+        hook: "Sampaikan pembagian waktu: \"Hari ke-1 kita matangkan konsep & 9 menu; Hari ke-2 kita full praktik hands-on dan ditutup Post-Test.\"",
+        note: "Tekankan bahwa Panduan Pengguna (PDF) sudah disediakan sebagai pegangan praktik." },
+
+      { n: 4, day: 1, t: "Apa itu Data Synchronization Platform (DSP)?",
+        say: "\"Bayangkan pekerjaan kita di DJPK & Pustadin: ratusan Pemda pakai aplikasi beda-beda — SIPD RI, SIMDA, SIPKD — databasenya beda-beda. Cara lama butuh banyak tool terpisah. Synxchro DSP hadir sebagai satu pintu — ibarat Kantor Pos & Kurir Resmi Berbrankas Kemenkeu yang langsung mengambil, mengompres, menggembok, dan mengirim rapi ke Data Warehouse.\"",
+        hook: "Tanya ke DJPK/Pustadin: \"Di sini paling sering ketemu sumber data dari database apa atau file apa Pak/Bu?\"",
+        note: "Analogi 'Kantor Pos Berbrankas' adalah jangkar utama — ulangi saat bahas arsitektur." },
+
+      { n: 5, day: 1, t: "Fitur-Fitur DSP (1/2)",
+        say: "\"Kenapa DSP kuat untuk skala nasional? Enam fitur utamanya: terhubung ke banyak jenis database (PostgreSQL, Oracle, MySQL, SQL Server, dll.), bisa data crawler, transfer multi-site DB maupun file, parallel processing, client-to-client, dan WAN Optimization agar transfer stabil meski internet daerah terbatas.\"",
+        hook: "Highlight untuk Puspensi & Pustadin: \"WAN Optimization ini yang bikin pengiriman data dari daerah terpencil tetap mulus.\"",
+        note: "Jangan baca semua daftar DB satu per satu — cukup sebut 3-4 yang paling umum." },
+
+      { n: 6, day: 1, t: "Fitur-Fitur DSP (2/2)",
+        say: "\"Selain cepat, aspek keamanan jadi prioritas Kemenkeu. Data dikompres dan dienkripsi minimal RSA-1024 bit sebelum keluar dari server Pemda, dan baru didekripsi di target. Plus, seluruh monitoring sekarang terpusat di web dan berjalan lintas OS (Linux, Windows, dll.).\"",
+        hook: "Tanya singkat: \"Jadi meski lewat jaringan internet publik, paket datanya sudah terenkripsi aman ya Pak/Bu.\"",
+        note: "Catat di kepala: RSA-1024 muncul di soal Pre-Test & Post-Test!" },
+
+      { n: 7, day: 1, t: "Komponen DSP V2 (2 Inti + 4 Baru)",
+        say: "\"Nah, ini jantungnya materi V2! Ada 6 komponen: 2 komponen inti yang SAMA dengan V1 yaitu Master (mesin sortir pusat) dan Agent (kurir di Pemda). Lalu ada 4 komponen BARU berlabel kuning: Dashboard web sebagai kokpit kontrol, PostgreSQL penyimpan logbook status, API Front End buat aplikasi eksternal, dan Keycloak untuk manajemen akun & hak akses.\"",
+        hook: "Sapa Puspensi: \"Nah, API Front End dan Keycloak ini yang paling disukai tim developer Puspensi!\"",
+        note: "Hafalkan 4 komponen BARU: Dashboard, PostgreSQL, API Front End, Keycloak (masuk soal kuis!)." },
+
+      { n: 8, day: 1, t: "Alur Transfer Data: Branch ke Head Office",
+        say: "\"Secara teknis, begini perjalanan 6 langkahnya: di sisi Branch/Pemda data dibaca, diparsing, dikompres, dan dienkripsi RSA-1024. Lewat jaringan publik/privat menuju Head Office DJPK, lalu didekompres, didekripsi, masuk temp file, dan direct load ke database target. Kalau internet putus di tengah? Ada Auto Resume — lanjut dari titik terakhir!\"",
+        hook: "Tekankan Auto Resume: \"Jadi nggak perlu takut ngulang narik dari nol kalau sinyal Pemda kedip.\"",
+        note: "Cukup 60 detik di slide ini agar alur tetap cepat." },
+
+      { n: 9, day: 1, t: "Arsitektur DSP V2",
+        say: "\"Di diagram ini terlihat jelas alur V2: User membuat config lewat Dashboard (:3001/login) → diteruskan ke Master (datasikd.kemenkeu.go.id:441) → Master kirim job config ke Agent di Pemda. Status job dan node dikirim Master ke PostgreSQL, lalu dibaca oleh Dashboard dan API Front End untuk Aplikasi Eksternal.\"",
+        hook: "Untuk Pustadin & Puspensi: \"Karena status dipindah ke PostgreSQL, beban HSQL internal Master jauh lebih ringan.\"",
+        note: "Tunjuk alur panah kuning (config & status) vs panah biru (Agent–Master)." },
+
+      { n: 10, day: 1, t: "Karakteristik DSP V2",
+        say: "\"Intinya ada 4 karakteristik V2: Satu core yang sama dengan V1, konfigurasi lewat Dashboard web bukan langsung di Master, status terpusat di PostgreSQL, dan akses terkelola lewat Keycloak serta tercatat lengkap di menu Activity sebagai audit trail.\"",
+        hook: "Highlight DJPK: \"Menu Activity ini penting banget untuk akuntabilitas dan audit Inspektorat maupun BPK.\"",
+        note: "Slide transisi menuju tabel perbandingan V1 vs V2." },
+
+      { n: 11, day: 1, t: "Perbedaan DSP V1 dan DSP V2 (Slide Kunci!)",
+        say: "\"Ini slide paling penting untuk Bapak/Ibu yang ikut Tahap 1. Beda utamanya: menu naik dari 5 menjadi 9, konfigurasi pindah ke Dashboard web, monitoring lebih lengkap (Node Status, Alert, Job Trend), dan sumber-target dipisah jadi menu Connection yang bisa dipakai ulang di banyak Job!\"",
+        hook: "Tekankan kotak hijau bawah: \"Yang TETAP SAMA: Master/core, Agent di Pemda, kompresi, RSA-1024, dan Auto Resume. Jadi ratusan Pemda TIDAK perlu install ulang Agent!\"",
+        note: "Beri jeda 5 detik di slide ini — biasanya peserta akan memfoto slide ini." },
+
+      { n: 12, day: 1, t: "Proses Bisnis Penarikan Data Transaksi Pemda",
+        say: "\"Ini kacamata bisnis kita di DJPK: dari Pemda (APBD, SPM/SP2D, Jurnal, Pajak NTPN) lewat SIPD/SIMDA → ditarik Agent DSP → masuk Master SIKD DJPK yang terbagi dua: DATASIKD untuk DTH 1, DTH 2, Jurnal; dan SYNCSIKD untuk APBD, KUA-PPAS, RKPD → terkonsolidasi di Warehouse → dipakai di Power BI, analisis fiskal, dan TKD.\"",
+        hook: "Tanya DJPK: \"Sudah sangat familiar ya Bu/Pak dengan DTH 1 belanja harian, DTH 2 potongan pajak, dan APBD ini?\"",
+        note: "Ingatkan: DATASIKD = DTH1/DTH2/Jurnal; SYNCSIKD = APBD/KUA-PPAS/RKPD (masuk soal kuis!)." },
+
+      { n: 13, day: 1, t: "Arsitektur Detail DJPK",
+        say: "\"Ini peta besarnya di DJPK: dari kiri banyak Agent Pemda masuk ke DATASIKD, dan 2 Agent di SIPD Kemendagri masuk ke SYNCSIKD — keduanya sudah dilengkapi DSP Front End — lalu masuk Data Warehouse untuk dikonsumsi oleh Power BI, Web App, Mobile Apps, dan API.\"",
+        hook: "Sambungkan 3 kubu: \"Kiri-tengah urusan Pustadin & DSP, kanan (Web/Mobile/API) wilayah Puspensi, dan dashboard Power BI langsung dinikmati user DJPK!\"",
+        note: "Kalimat penghubung 3 kubu ini selalu bikin suasana ruangan jadi hangat & kompak." },
+
+      { n: 14, day: 1, t: "Sembilan Menu DSP V2",
+        say: "\"Sekarang kita masuk ke 9 menu DSP V2. Biar nggak pusing, kita kelompokkan jadi 4 saja: Monitoring (Dashboard & Nodes), Data & Koneksi (Schema, Schema Group, Connection), Eksekusi (Job & Scheduler), dan Administrasi (Activity & Config).\"",
+        hook: "Ingatkan Tips bawah: \"Hampir semua tabel punya ikon titik tiga (⋮) di sisi kiri baris untuk buka Detail, Edit, Delete, dan Diagram.\"",
+        note: "Jelaskan pengelompokan 4 kategori warna agar peserta gampang mengingat." },
+
+      { n: 15, day: 1, t: "Alur Kerja Konfigurasi di DSP V2",
+        say: "\"Cukup hafalkan 5 langkah ini saat praktik besok: 1) Siapkan Connection sumber & target, 2) Buat Schema atau Schema Group, 3) Gabungkan jadi Job, 4) Pasang Scheduler CRON kalau mau otomatis, 5) Pantau di Dashboard, Job Statistic, dan Activity.\"",
+        hook: "Tekankan kotak merah: \"Data yang dihapus TIDAK bisa kembali! Selalu klik Diagram dulu sebelum menghapus.\"",
+        note: "Urutan 5 langkah ini adalah materi wajib untuk Post-Test." },
+
+      { n: 16, day: 1, t: "Pola yang Sama di Setiap Menu",
+        say: "\"Kabar baiknya, tampilan V2 sangat konsisten. Semua menu punya halaman List + Search + tombol Add New di kanan atas, tombol Filter, ikon titik tiga (⋮), dan tampilan Diagram untuk melihat relasi antar komponen.\"",
+        hook: "\"Jadi kalau sudah lancar di 1 menu, otomatis langsung paham pola di 8 menu lainnya.\"",
+        note: "Slide cepat (±30 detik)." },
+
+      { n: 17, day: 1, t: "Menu 1 · Dashboard",
+        say: "\"Menu Dashboard adalah layar CCTV utama kita: ada Node Status (berapa Pemda Online vs Offline), tabel Alert untuk log error (tinggal klik barisnya → muncul pesan error → klik tombol Check langsung lompat ke Job bermasalah!), dan grafik Job Trend 1 jam terakhir (hijau sukses, merah gagal).\"",
+        hook: "\"Buat operasional harian DJPK/Pustadin, pagi-pagi cukup buka Dashboard dulu buat cek ada yang merah nggak.\"",
+        note: "Tunjuk alur investigasi error di kotak kuning bawah." },
+
+      { n: 18, day: 1, t: "Menu 2 · Nodes",
+        say: "\"Menu Nodes menampilkan daftar Agent yang terhubung lengkap dengan IP, status, dan last connected. Kita bisa Edit nama bawaan seperti NODE 1072 jadi PEMDA-01_KAB-X agar rapi, tambah koordinat lokasi, dan atur Bandwidth Limit supaya penarikan data tidak bikin internet kantor Pemda lemot.\"",
+        hook: "\"Fitur Bandwidth Limit ini penyelamat banget biar Pemda nggak komplain internetnya tersedot.\"",
+        note: "Slide cepat & mudah dicerna." },
+
+      { n: 19, day: 1, t: "Menu 3 · Schema (Penting!)",
+        say: "\"Schema adalah formulir permintaan data: isi nama schema, tabel target, dan query SQL-nya. Perhatikan dua opsi kunci: Truncate dan Update Key. Pilih Truncate = Yes kalau mau kosongkan target dulu (cocok saat latihan). Pilih Truncate = No + isi Update Key (misal no_sp2d) kalau tarik data harian agar data kemarin tidak terhapus dan tidak dobel.\"",
+        hook: "Tanya Pustadin: \"Ini paling pas buat jaga kualitas data harian DTH 1 di warehouse ya Pak/Bu!\"",
+        note: "Truncate = No + Update Key = no_sp2d masuk soal Pre-Test & Post-Test!" },
+
+      { n: 20, day: 1, t: "Menu 4 · Schema Group",
+        say: "\"Schema Group itu ibarat satu Map Berkas yang menggabungkan beberapa schema sekaligus. Contohnya grup SIKD_HARIAN berisi SCH_DTH1, SCH_DTH2, dan SCH_JURNAL — jadi tidak perlu repot bikin job satu per satu.\"",
+        hook: "\"Hemat waktu banget saat mengelola banyak tabel dari satu Pemda.\"",
+        note: "Slide cepat (±30 detik)." },
+
+      { n: 21, day: 1, t: "Menu 5 · Connection (Overview)",
+        say: "\"Ini salah satu upgrade terbaik di V2: Connection dibuat sekali dan bisa dipakai ulang di banyak Job! Urutan pengisiannya: Name → Node → Type (Database / Excel / Flat File) → Driver → Resource Type.\"",
+        hook: "\"Kalau suatu saat password database ganti, cukup edit di 1 Connection — tidak perlu bongkar puluhan job!\"",
+        note: "Tekankan keunggulan reusability Connection." },
+
+      { n: 22, day: 1, t: "Connection Database: Service Path vs JDBC URL",
+        say: "\"Untuk koneksi database ada 2 cara isi: Service Path (kolom Host, Port, Database, User, Password dipisah rapi — paling mudah untuk kita pakai saat latihan) atau JDBC URL bagi rekan teknis yang ingin mengetik connection string lengkap.\"",
+        hook: "Sapa Puspensi: \"Teman-teman developer biasanya suka JDBC URL kalau perlu tambah parameter khusus.\"",
+        note: "Tunjuk contoh DB target training (123.100.226.43:5324)." },
+
+      { n: 23, day: 1, t: "Connection File: Sheet (Excel) & Flat (CSV/Text)",
+        say: "\"DSP V2 juga bisa menarik file Excel (Excel Driver) maupun CSV/Text (CSV Driver atau Text Driver), baik dari lokal server, Network Share, maupun FTP.\"",
+        hook: "\"Sangat membantu kalau masih ada Pemda yang mengirim data rekap dalam bentuk file Excel atau CSV.\"",
+        note: "Slide cepat sebelum detail opsi CSV." },
+
+      { n: 24, day: 1, t: "Opsi CSV: Cocokkan dengan Isi File",
+        say: "\"Kalau nanti narik file CSV dari Pemda lalu kolomnya berantakan jadi 1 kolom, jawabannya ada di slide ini! Cocokkan 6 opsi dengan isi filenya: di contoh dth1_harian.csv ini baris pertama nama kolom (Header: Present), pemisahnya titik koma (Semicolon ;), diapit tanda kutip ganda (Double Quote), Charset UTF-8, dan End of Line CRLF.\"",
+        hook: "\"Excel setelan Indonesia memang sering menghasilkan separator titik koma (;) — ini wajib dicek!\"",
+        note: "Masuk soal Pre-Test & Post-Test!" },
+
+      { n: 25, day: 1, t: "Console & Alat Bantu Connection",
+        say: "\"Sebelum membuat Job, biasakan selalu pakai dua alat bantu ini: Test Connection saat membuat koneksi, lalu buka menu Console dan ketik 'select 1'. Kalau muncul hasil 1, berarti database 100% sehat dan bisa diakses! Ada juga fitur Duplicate untuk menyalin koneksi dengan cepat.\"",
+        hook: "\"Pakai Console select 1 ini bikin troubleshooting jauh lebih cepat.\"",
+        note: "Akan dipakai langsung saat Hands-on Hari ke-2." },
+
+      { n: 26, day: 1, t: "Menu 6 · Job",
+        say: "\"Rumus Job gampang banget: Source Connection + Schema/Group + Target Connection + Scheduler (opsional) = JOB. Ada sub-menu List dan Statistic. Ingat satu aturan penting: semua isian Job bisa di-Edit KECUALI Job Name!\"",
+        hook: "\"Jadi rencanakan penamaan yang konsisten sejak awal ya Pak/Bu, misalnya JOB_DTH1_PEMDA01.\"",
+        note: "Tunjuk rumus besar di bagian atas slide." },
+
+      { n: 27, day: 1, t: "Detail Job: Memantau & Menelusuri Satu Job",
+        say: "\"Kalau sebuah Job gagal, jangan panik — buka Detail Job → tab Stat Detail. Di sana terlihat lengkap jumlah baris extract & upload, durasi, kecepatan, serta Log Error-nya, plus tombol Start Job / Abort Job. Dari tab Source/Target bisa langsung klik Check untuk uji Console select 1.\"",
+        hook: "\"Alur 3 langkah di kotak kuning bawah ini akan jadi contekan utama kita pas hands-on besok.\"",
+        note: "Highlight tombol Start Job & Abort Job." },
+
+      { n: 28, day: 1, t: "Menu 7 · Scheduler",
+        say: "\"Supaya kita tidak perlu klik manual tiap hari, pasang Scheduler berbasis CRON expression. Bisa isi lewat tab pilihan mudah (Daily, Weekly, Monthly) atau tab Custom. Sama seperti Job, setelah dibuat nama Scheduler tidak bisa diubah.\"",
+        hook: "\"Ada juga toggle Is Enabled buat mematikan sementara jadwal tanpa harus menghapusnya.\"",
+        note: "Lanjut langsung ke contoh CRON di slide berikutnya." },
+
+      { n: 29, day: 1, t: "Contoh Ekspresi CRON",
+        say: "\"Format CRON di DSP V2 punya 6 kolom: Detik, Menit, Jam, Tanggal, Bulan, Hari. Aturan wajibnya: salah satu kolom Tanggal atau Hari HARUS diisi tanda tanya (?). Contoh: '0 30 02 ? * *' artinya setiap hari jam 02:30 pagi. Tips operasional: sebar jadwal job berat di luar jam sibuk.\"",
+        hook: "Cek pemahaman kelas: \"Kalau '0 0 22 ? * *' berarti jam berapa Pak/Bu? Betul, jam 10 malam tiap hari!\"",
+        note: "Ekspresi '0 30 02 ? * *' masuk soal kuis!" },
+
+      { n: 30, day: 1, t: "Menu 8 · Activity (Audit Trail)",
+        say: "\"Menu Activity merekam seluruh jejak aktivitas pengguna — Date, User ID, Logger, Level, dan Message seperti Create Job atau Delete Scheduler — bisa difilter per rentang tanggal. Ini sangat mendukung tata kelola dan audit di lingkungan Kemenkeu.\"",
+        hook: "\"Jadi selalu jelas siapa membuat, mengubah, atau menghapus konfigurasi.\"",
+        note: "Poin favorit user DJPK & inspektorat." },
+
+      { n: 31, day: 1, t: "Menu 9 · Config",
+        say: "\"Terakhir, menu Config menyimpan parameter teknis aplikasi DSP seperti konfigurasi email SMTP (contoh: mail.smtp.port = 587) dan notifikasi Telegram. Hati-hati, opsi Delete di sini juga bersifat permanen.\"",
+        hook: "\"Selesai sudah 9 menu DSP V2! Sekarang kita siap masuk ke sesi praktik hands-on!\"",
+        note: "Titik jeda ideal antara Hari ke-1 (teori) dan Hari ke-2 (hands-on)." },
+
+      { n: 32, day: 2, t: "Akses DSP V2 & Database Training (Hands-on)",
+        say: "\"Selamat pagi Bapak/Ibu, masuk Hari ke-2 kita langsung praktik hands-on! Silakan buka demodsp.synxchro.co.id di browser. PERHATIAN paling penting: HAPUS CENTANG 'Sign in with OTP' sebelum login pakai training@gmail.com / training123!\"",
+        hook: "\"90% kendala login di kelas terjadi karena lupa hapus centang OTP — yuk cek layar masing-masing dulu ya!\"",
+        note: "Pastikan seluruh peserta berhasil login sebelum pindah ke slide 33." },
+
+      { n: 33, day: 2, t: "Hands-on: Skenario Latihan DSP V2",
+        say: "\"Skenario hari ini: kita tarik data dari PostgreSQL lokal di laptop Bapak/Ibu (localhost:5432) lewat Agent → konfigurasi di DSP V2 Frontend → kirim ke DB Training server (123.100.226.43:5324). Kita akan membuat 5 objek dengan akhiran nama Node masing-masing, dan sukses jika jumlah baris target sama dengan sumber.\"",
+        hook: "\"Pastikan akhiran <NODE> unik per peserta ya, misalnya PESERTA01, supaya tidak tertukar di DB server.\"",
+        note: "Tunjuk 4 Kriteria Berhasil di kotak hijau kanan." },
+
+      { n: 34, day: 2, t: "Langkah 1–4: Login, Connection, & Schema",
+        say: "\"Mari kita kerjakan pelan-pelan Langkah 1 sampai 4: cek Node online di menu Nodes, buat Connection Sumber (localhost:5432), buat Connection Target (123.100.226.43:5324) lalu uji select 1 di Console, dan buat Schema dengan Truncate = Yes agar latihan bisa diulang tanpa data dobel.\"",
+        hook: "\"Bila ada yang Test Connection-nya gagal, langsung angkat tangan ya, kita bantu cek bareng!\"",
+        note: "Keliling kelas bantu peserta — cek PostgreSQL lokal & pilihan Node." },
+
+      { n: 35, day: 2, t: "Langkah 5–8: Job, Eksekusi, Verifikasi, & Jadwal",
+        say: "\"Lanjut Langkah 5 sampai 8: buat Job (Scheduler kosong dulu), jalankan lewat ikon titik tiga (⋮), pantau Stat Detail, lalu verifikasi jumlah baris dengan SELECT COUNT(*) di Console sumber dan target. Terakhir, buat Scheduler jam 22:00 (0 0 22 ? * *) dan pasang ke Job.\"",
+        hook: "Apresiasi kelas: \"Yang jumlah baris sumber dan targetnya sudah sama persis, angkat tangan! Mantap!\"",
+        note: "Verifikasi COUNT(*) ini bikin peserta (terutama Pustadin) puas melihat hasil nyata." },
+
+      { n: 36, day: 2, t: "Troubleshooting Saat Hands-on",
+        say: "\"Ini rangkuman 5 gejala yang paling sering muncul beserta solusi cepatnya: gagal login (hapus centang OTP), Node offline (cek service agent & file chost), Test Connection gagal (cek PG lokal & pilihan Node), Job error (baca Stat Detail & Alert), dan jumlah baris beda (cek Truncate & filter query).\"",
+        hook: "\"Bisa difoto buat contekan operasional harian di unit kerja masing-masing ya Pak/Bu.\"",
+        note: "Buka kesempatan peserta cerita kendala yang baru saja mereka alami saat hands-on." },
+
+      { n: 37, day: 2, t: "Hal Penting Saat Memakai DSP V2",
+        say: "\"Sebelum kita masuk Post-Test, ingat 6 aturan emas operasional DSP V2: penghapusan bersifat permanen, wajib cek Diagram sebelum menghapus, rencanakan penamaan karena nama Job & Scheduler tetap, selalu uji koneksi dulu, pantau Alert & Job Trend rutin, dan cocokkan opsi file CSV.\"",
+        hook: "\"Dua yang paling krusial di produksi: Hapus Permanen & Cek Diagram dulu!\"",
+        note: "Ringkasan padat sebelum Post-Test." },
+
+      { n: 38, day: 2, t: "Post-Test DSP V2 (Hari ke-2 · QR Code)",
+        say: "\"Saatnya pembuktian Hari ke-2! Silakan scan QR Post-Test di layar. Gunakan Nama yang sama dengan Pre-Test kemarin agar kenaikan skor Anda langsung terlihat. Setelah klik Kirim, pembahasan lengkap semua 10 soal langsung muncul di HP Bapak/Ibu!\"",
+        hook: "\"Yuk kita lihat sama-sama di layar proyektor siapa yang jadi Sultan Data SIKD hari ini!\"",
+        note: "Buka https://training.maheerapps.my.id/live.html → klik tab 'Live Post-Test' & 'Rekap Pre vs Post' di proyektor!" },
+
+      { n: 39, day: 2, t: "Terima Kasih & Sesi Tanya Jawab",
+        say: "\"Terima kasih banyak Bapak/Ibu dari Pustadin, DJPK, dan Puspensi atas antusiasme selama 2 hari ini! Semoga DSP V2 makin memperlancar konsolidasi data Pemda dan analisis fiskal kita. Silakan jika masih ada pertanyaan atau diskusi penutup.\"",
+        hook: "Jika ada pertanyaan di luar materi: \"Izin saya catat di Parking Lot untuk dikonfirmasi ke tim core Synxchro ya Pak/Bu.\"",
+        note: "Tutup dengan senyum, apresiasi kelas, dan ajak foto bersama!" }
+    ];
+
+    let cur = 0;
+    let fontSize = 16;
+
+    const sel = document.getElementById("slideSelect");
+    SLIDES.forEach((s, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = `Slide ${s.n} (H${s.day}) · ${s.t}`;
+      sel.appendChild(opt);
+    });
+
+    function render() {
+      const s = SLIDES[cur];
+      sel.value = cur;
+      document.getElementById("btnPrev").disabled = cur === 0;
+      document.getElementById("btnNext").disabled = cur === SLIDES.length - 1;
+
+      document.getElementById("cardArea").innerHTML = `
+        <div class="slide-meta">
+          <span class="day-pill ${s.day === 2 ? 'day2' : ''}">Hari ke-${s.day}</span>
+          <span class="slide-num">Slide ${s.n} / ${SLIDES.length}</span>
+        </div>
+        <h1 class="slide-title">${s.t}</h1>
+
+        <div class="cue-box say">
+          <div class="cue-lbl">🗣️ Kalimat Siap Ucap (Profesional & Santai)</div>
+          <div class="cue-body">${s.say}</div>
+        </div>
+
+        <div class="cue-box hook">
+          <div class="cue-lbl">🎯 Interaksi Peserta (Pustadin · DJPK · Puspensi)</div>
+          <div class="cue-body">${s.hook}</div>
+        </div>
+
+        <div class="cue-box note">
+          <div class="cue-lbl">⚡ Pengingat Trainer</div>
+          <div class="cue-body">${s.note}</div>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function step(d) {
+      const next = cur + d;
+      if (next >= 0 && next < SLIDES.length) {
+        cur = next;
+        render();
+      }
+    }
+
+    function goTo(idx) {
+      cur = idx;
+      render();
+    }
+
+    function adjFont(delta) {
+      fontSize = Math.max(13, Math.min(22, fontSize + delta));
+      document.documentElement.style.setProperty("--fs", fontSize + "px");
+    }
+
+    function toggleSos(open) {
+      document.getElementById("sosModal").classList.toggle("open", open);
+    }
+
+    // Swipe support on smartphone
+    let touchX = 0;
+    document.addEventListener("touchstart", e => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].screenX - touchX;
+      if (Math.abs(dx) > 65) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    render();
+  </script>
+</body>
+</html>

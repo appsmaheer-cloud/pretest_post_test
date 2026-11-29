@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dummy API Sandbox · Latihan API Schema Synxchro DSP V2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #0B192C; color: #F1F5F9; padding: 28px 16px 56px; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .badge { display: inline-block; background: rgba(20,184,166,.18); color: #5EEAD4; border: 1px solid rgba(45,212,191,.4); padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .6px; margin-bottom: 10px; }
+    h1 { font-size: 26px; margin-bottom: 8px; }
+    .sub { color: #94A3B8; font-size: 14px; margin-bottom: 24px; line-height: 1.5; }
+    .card { background: #132743; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .method { background: #0D9488; color: #fff; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-right: 8px; }
+    .url { font-family: Consolas, monospace; font-size: 13px; color: #FDE68A; word-break: break-all; }
+    .btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; }
+    .btn:hover { background: rgba(255,255,255,.2); }
+    .desc { font-size: 13px; color: #CBD5E1; margin-bottom: 8px; }
+    pre { background: #071222; border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 12px; font-size: 12px; color: #A7F3D0; overflow-x: auto; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">SANDBOX · SYNXCHRO DSP V2</div>
+    <h1>Dummy API JSON untuk Uji API Schema</h1>
+    <p class="sub">Gunakan endpoint publik (GET, tanpa auth, HTTPS) di bawah ini untuk latihan koneksi & parsing API Schema di Synxchro DSP V2.</p>
+
+    <div class="card">
+      <div class="row">
+        <div><span class="method">GET</span><span class="url">https://training.maheerapps.my.id/api/dth1.json</span></div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" onclick="copyUrl('https://training.maheerapps.my.id/api/dth1.json')">📋 Copy URL</button>
+          <a class="btn" href="dth1.json" target="_blank">Buka JSON ↗</a>
+        </div>
+      </div>
+      <div class="desc"><b>DTH 1 — Transaksi Belanja Harian Pemda</b> (12 baris · Flat JSON Array · Update Key: <code>no_sp2d</code>)</div>
+      <pre>CREATE TABLE dth1_api_test (
+  kode_pemda VARCHAR(10), nama_pemda VARCHAR(100), no_sp2d VARCHAR(50),
+  tgl_sp2d DATE, kode_akun VARCHAR(30), uraian_belanja VARCHAR(200),
+  nilai_belanja BIGINT, sumber_dana VARCHAR(50), status VARCHAR(20)
+);</pre>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div><span class="method">GET</span><span class="url">https://training.maheerapps.my.id/api/dth2.json</span></div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" onclick="copyUrl('https://training.maheerapps.my.id/api/dth2.json')">📋 Copy URL</button>
+          <a class="btn" href="dth2.json" target="_blank">Buka JSON ↗</a>
+        </div>
+      </div>
+      <div class="desc"><b>DTH 2 — Potongan Pajak per SP2D</b> (10 baris · Flat JSON Array · Update Key: <code>ntpn</code>)</div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div><span class="method">GET</span><span class="url">https://training.maheerapps.my.id/api/apbd.json</span></div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" onclick="copyUrl('https://training.maheerapps.my.id/api/apbd.json')">📋 Copy URL</button>
+          <a class="btn" href="apbd.json" target="_blank">Buka JSON ↗</a>
+        </div>
+      </div>
+      <div class="desc"><b>APBD — Anggaran & Realisasi Rinci per Akun</b> (8 baris · Flat JSON Array)</div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div><span class="method">GET</span><span class="url">https://training.maheerapps.my.id/api/jurnal.json</span></div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" onclick="copyUrl('https://training.maheerapps.my.id/api/jurnal.json')">📋 Copy URL</button>
+          <a class="btn" href="jurnal.json" target="_blank">Buka JSON ↗</a>
+        </div>
+      </div>
+      <div class="desc"><b>JURNAL — Jurnal Akuntansi Pemda</b> (6 baris · Flat JSON Array · Update Key: <code>no_bukti</code>)</div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div><span class="method">GET</span><span class="url">https://training.maheerapps.my.id/api/pemda_wrapped.json</span></div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" onclick="copyUrl('https://training.maheerapps.my.id/api/pemda_wrapped.json')">📋 Copy URL</button>
+          <a class="btn" href="pemda_wrapped.json" target="_blank">Buka JSON ↗</a>
+        </div>
+      </div>
+      <div class="desc"><b>Nested JSON Wrapper</b> (Latihan root path <code>$.data</code> · 5 baris ringkasan Pemda)</div>
+    </div>
+  </div>
+  <script>
+    function copyUrl(u) { navigator.clipboard.writeText(u).then(() => alert('URL disalin: ' + u)); }
+  </script>
+</body>
+</html>

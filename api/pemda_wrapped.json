@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "source": "SIPD_RI_DUMMY_API",
+  "generated_at": "2026-11-30T05:30:00+07:00",
+  "total": 5,
+  "data": [
+    {"kode_pemda":"3201","nama_pemda":"Kab. Bogor","provinsi":"Jawa Barat","total_apbd":6970000000000,"status_agent":"ONLINE"},
+    {"kode_pemda":"3273","nama_pemda":"Kota Bandung","provinsi":"Jawa Barat","total_apbd":7450000000000,"status_agent":"ONLINE"},
+    {"kode_pemda":"3374","nama_pemda":"Kota Semarang","provinsi":"Jawa Tengah","total_apbd":5820000000000,"status_agent":"ONLINE"},
+    {"kode_pemda":"3578","nama_pemda":"Kota Surabaya","provinsi":"Jawa Timur","total_apbd":11200000000000,"status_agent":"ONLINE"},
+    {"kode_pemda":"5171","nama_pemda":"Kota Denpasar","provinsi":"Bali","total_apbd":2640000000000,"status_agent":"ONLINE"}
+  ]
+}

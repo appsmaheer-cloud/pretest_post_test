@@ -1,0 +1,10 @@
+[
+  {"tahun_anggaran":2026,"kode_pemda":"3201","nama_pemda":"Kab. Bogor","kode_rekening":"4.1.01","nama_akun":"Pajak Daerah","jenis_anggaran":"PENDAPATAN","pagu_anggaran":2850000000000,"realisasi":2422500000000,"persen_realisasi":85.0},
+  {"tahun_anggaran":2026,"kode_pemda":"3201","nama_pemda":"Kab. Bogor","kode_rekening":"4.2.01","nama_akun":"Dana Transfer Umum (DAU/DBH)","jenis_anggaran":"PENDAPATAN","pagu_anggaran":4120000000000,"realisasi":3790400000000,"persen_realisasi":92.0},
+  {"tahun_anggaran":2026,"kode_pemda":"3201","nama_pemda":"Kab. Bogor","kode_rekening":"5.1.01","nama_akun":"Belanja Pegawai","jenis_anggaran":"BELANJA","pagu_anggaran":3400000000000,"realisasi":2958000000000,"persen_realisasi":87.0},
+  {"tahun_anggaran":2026,"kode_pemda":"3273","nama_pemda":"Kota Bandung","kode_rekening":"4.1.01","nama_akun":"Pajak Daerah","jenis_anggaran":"PENDAPATAN","pagu_anggaran":2600000000000,"realisasi":2314000000000,"persen_realisasi":89.0},
+  {"tahun_anggaran":2026,"kode_pemda":"3273","nama_pemda":"Kota Bandung","kode_rekening":"5.2.02","nama_akun":"Belanja Modal Peralatan & Mesin","jenis_anggaran":"BELANJA","pagu_anggaran":640000000000,"realisasi":492800000000,"persen_realisasi":77.0},
+  {"tahun_anggaran":2026,"kode_pemda":"3374","nama_pemda":"Kota Semarang","kode_rekening":"4.2.02","nama_akun":"Dana Transfer Khusus (DAK)","jenis_anggaran":"PENDAPATAN","pagu_anggaran":890000000000,"realisasi":783200000000,"persen_realisasi":88.0},
+  {"tahun_anggaran":2026,"kode_pemda":"3578","nama_pemda":"Kota Surabaya","kode_rekening":"4.1.01","nama_akun":"Pajak Daerah","jenis_anggaran":"PENDAPATAN","pagu_anggaran":5100000000000,"realisasi":4641000000000,"persen_realisasi":91.0},
+  {"tahun_anggaran":2026,"kode_pemda":"5171","nama_pemda":"Kota Denpasar","kode_rekening":"5.1.02","nama_akun":"Belanja Barang dan Jasa","jenis_anggaran":"BELANJA","pagu_anggaran":1150000000000,"realisasi":943000000000,"persen_realisasi":82.0}
+]

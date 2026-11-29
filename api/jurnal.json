@@ -1,0 +1,8 @@
+[
+  {"no_bukti":"JRN/3201/2026/1001","tgl_jurnal":"2026-11-28","kode_pemda":"3201","kode_akun_debet":"5.1.01.01","kode_akun_kredit":"1.1.01.01","uraian":"Pencairan SP2D Gaji ASN","nilai_debet":1450000000,"nilai_kredit":1450000000},
+  {"no_bukti":"JRN/3201/2026/1002","tgl_jurnal":"2026-11-28","kode_pemda":"3201","kode_akun_debet":"5.1.02.01","kode_akun_kredit":"1.1.01.01","uraian":"Pembelian ATK Sekretariat","nilai_debet":32500000,"nilai_kredit":32500000},
+  {"no_bukti":"JRN/3202/2026/1003","tgl_jurnal":"2026-11-28","kode_pemda":"3202","kode_akun_debet":"1.3.02.05","kode_akun_kredit":"1.1.01.01","uraian":"Kapitalisasi Peralatan Jaringan","nilai_debet":185000000,"nilai_kredit":185000000},
+  {"no_bukti":"JRN/3273/2026/1004","tgl_jurnal":"2026-11-29","kode_pemda":"3273","kode_akun_debet":"5.1.02.02","kode_akun_kredit":"1.1.01.01","uraian":"Pembayaran Jasa Cloud","nilai_debet":95000000,"nilai_kredit":95000000},
+  {"no_bukti":"JRN/3374/2026/1005","tgl_jurnal":"2026-11-29","kode_pemda":"3374","kode_akun_debet":"1.3.03.01","kode_akun_kredit":"1.1.01.01","uraian":"Rehabilitasi Gedung Puskesmas","nilai_debet":510000000,"nilai_kredit":510000000},
+  {"no_bukti":"JRN/3578/2026/1006","tgl_jurnal":"2026-11-30","kode_pemda":"3578","kode_akun_debet":"1.3.02.10","kode_akun_kredit":"1.1.01.01","uraian":"Pengadaan Server Data Center","nilai_debet":625000000,"nilai_kredit":625000000}
+]

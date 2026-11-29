@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presenter Command Center (Laptop) · DSP V2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06101F;
+      --panel: #0D1D33;
+      --card: #132744;
+      --border: rgba(255, 255, 255, 0.1);
+      --teal: #2DD4BF;
+      --gold: #FBBF24;
+      --blue: #60A5FA;
+      --rose: #FDA4AF;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Bar */
+    .topbar {
+      height: 56px;
+      background: #09172B;
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .brand span.tag {
+      background: rgba(45, 212, 191, 0.16);
+      color: var(--teal);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      font-size: 10.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .quick-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qlink {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .qlink:hover { background: #1B365D; }
+    .qlink.live { border-color: rgba(45, 212, 191, 0.45); color: var(--teal); }
+
+    /* 3-Panel Grid */
+    .grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 290px 1fr 370px;
+      overflow: hidden;
+    }
+
+    .pane {
+      height: 100%;
+      overflow-y: auto;
+      padding: 16px;
+      border-right: 1px solid var(--border);
+    }
+
+    .pane:last-child { border-right: none; background: #091628; }
+
+    /* Left Pane: Slide List */
+    .search-box {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .day-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .dtab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .dtab.active { background: var(--teal); color: #051124; border-color: var(--teal); }
+
+    .slide-item {
+      padding: 9px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-bottom: 5px;
+      font-size: 12.5px;
+      color: #CBD5E1;
+      border: 1px solid transparent;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      line-height: 1.35;
+    }
+
+    .slide-item:hover { background: var(--card); }
+    .slide-item.active {
+      background: rgba(45, 212, 191, 0.14);
+      border-color: rgba(45, 212, 191, 0.45);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .s-num {
+      min-width: 24px;
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 11.5px;
+    }
+
+    /* Center Pane: Active Slide Teleprompter */
+    .center-pane {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 28px;
+    }
+
+    .slide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .day-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .day-badge.d2 {
+      background: rgba(45, 212, 191, 0.16);
+      color: var(--teal);
+      border-color: rgba(45, 212, 191, 0.35);
+    }
+
+    .big-title {
+      font-size: 25px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      line-height: 1.25;
+    }
+
+    .cue {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .cue.say { border-left: 5px solid var(--teal); }
+    .cue.hook { border-left: 5px solid var(--gold); }
+    .cue.note { border-left: 5px solid var(--blue); }
+
+    .cue-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 8px;
+    }
+
+    .cue.say .cue-lbl { color: var(--teal); }
+    .cue.hook .cue-lbl { color: var(--gold); }
+    .cue.note .cue-lbl { color: var(--blue); }
+
+    .cue-txt {
+      font-size: 17px;
+      line-height: 1.65;
+      color: #E2E8F0;
+    }
+
+    .center-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .nav-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-btn.prev { background: var(--card); color: #fff; border: 1px solid var(--border); }
+    .nav-btn.next { background: linear-gradient(135deg, #0D9488, #0284C7); color: #fff; }
+    .nav-btn:disabled { opacity: 0.35; }
+
+    /* Right Pane: Diplomatic Playbook + Parking Lot */
+    .right-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--rose);
+      margin-bottom: 10px;
+    }
+
+    .dip-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #CBD5E1;
+    }
+
+    .dip-card strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+
+    .parking-wrap {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .parking-wrap textarea {
+      width: 100%;
+      min-height: 110px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      💻 Presenter Command Center · DSP V2
+      <span class="tag">VERSI LAPTOP (39 SLIDE)</span>
+    </div>
+    <div class="quick-links">
+      <a class="qlink live" href="live.html" target="_blank">📊 Buka Live Monitor ↗</a>
+      <a class="qlink" href="api/" target="_blank">🔌 Dummy API ↗</a>
+      <a class="qlink" href="trainer.html" target="_blank">📱 Versi HP ↗</a>
+      <span style="font-size:11.5px;color:#94A3B8;margin-left:6px;">Shortcut: ← / →</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- LEFT: 39 SLIDES NAV -->
+    <aside class="pane">
+      <input id="searchInp" class="search-box" type="text" placeholder="🔍 Cari slide (mis. CRON, OTP, V1)..." oninput="renderList()" />
+      <div class="day-tabs">
+        <button class="dtab active" onclick="setDayFilter(0, this)">Semua</button>
+        <button class="dtab" onclick="setDayFilter(1, this)">Hari 1</button>
+        <button class="dtab" onclick="setDayFilter(2, this)">Hari 2</button>
+      </div>
+      <div id="slideList"></div>
+    </aside>
+
+    <!-- CENTER: ACTIVE CUE CARD -->
+    <main class="pane center-pane">
+      <div id="centerContent"></div>
+      <div class="center-nav">
+        <button id="btnPrev" class="nav-btn prev" onclick="step(-1)">← Slide Sebelum</button>
+        <span id="counterLbl" style="font-size:13px;color:#94A3B8;font-weight:700;">Slide 1 / 39</span>
+        <button id="btnNext" class="nav-btn next" onclick="step(1)">Slide Berikut →</button>
+      </div>
+    </main>
+
+    <!-- RIGHT: DIPLOMATIC PLAYBOOK + PARKING LOT -->
+    <aside class="pane">
+      <div class="right-title">🛡️ Jawaban Diplomatik (Pertanyaan Kompleks)</div>
+
+      <div class="dip-card">
+        <strong>1. Saat Tidak Tahu Detail Teknis Dalam</strong>
+        "Pertanyaan yang sangat strategis, Pak/Bu. Karena ini menyangkut spesifikasi teknis mendalam di level arsitektur inti, saya tidak ingin berasumsi. Izin saya catat di <b>Parking Lot</b> agar kami konfirmasi ke tim core Synxchro dan jawab resmi tertulis di grup kelas."
+      </div>
+
+      <div class="dip-card">
+        <strong>2. Menjaga Alur Kelas Tetap Fokus</strong>
+        "Topik ini sangat bagus untuk forum arsitektur khusus. Supaya target praktik seluruh peserta hari ini tetap tercapai, izin kita simpan dulu untuk diskusi saat istirahat atau sesi follow-up teknis ya Pak."
+      </div>
+
+      <div class="dip-card">
+        <strong>3. Teknik Lempar Bola (Kolaboratif)</strong>
+        "Menarik sudut pandangnya. Mungkin dari rekan <b>[Pustadin / DJPK / Puspensi]</b> ada pengalaman lapangan terkait hal ini? ... Terima kasih sharing-nya, sangat memperkaya diskusi kita."
+      </div>
+
+      <div class="dip-card">
+        <strong>4. Soal Kebijakan / Produksi Kemenkeu</strong>
+        "Untuk parameter keamanan dan tata kelola produksi Kemenkeu, biasanya disepakati bersama tim internal DJPK & Synxchro. Izin saya catat sebagai poin tindak lanjut pasca-training."
+      </div>
+
+      <div class="dip-card">
+        <strong>5. Dibandingkan Tool Lain / Trainer Pertama</strong>
+        "Setiap tool punya keunggulannya; DSP dipilih karena terpusat untuk ratusan Pemda (RSA-1024, Auto Resume, Audit Trail, API Front End). Jika ada poin yang berbeda dari sesi sebelumnya, izin saya catat agar kami selaraskan."
+      </div>
+
+      <div class="parking-wrap">
+        <div class="right-title" style="color:#60A5FA;">📝 Catatan Parking Lot (Auto-Save)</div>
+        <textarea id="parkingNotes" placeholder="Catat pertanyaan kompleks peserta di sini agar terlihat sangat profesional & tidak lupa dikonfirmasi..."></textarea>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Reuse exact 39 slides data
+    fetch("trainer.html")
+      .then(r => r.text())
+      .then(html => {
+        const match = html.match(/const SLIDES = (\[[\s\S]*?\]);/);
+        if (match) {
+          window.SLIDES = new Function("return " + match[1])();
+          init();
+        }
+      });
+
+    let cur = 0;
+    let dayFilter = 0;
+
+    function init() {
+      const savedNotes = localStorage.getItem("dspv2_parking_lot") || "";
+      const ta = document.getElementById("parkingNotes");
+      ta.value = savedNotes;
+      ta.addEventListener("input", () => localStorage.setItem("dspv2_parking_lot", ta.value));
+      renderList();
+      renderCenter();
+    }
+
+    function setDayFilter(d, btn) {
+      dayFilter = d;
+      document.querySelectorAll(".dtab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderList();
+    }
+
+    function renderList() {
+      const q = document.getElementById("searchInp").value.toLowerCase();
+      const wrap = document.getElementById("slideList");
+      wrap.innerHTML = "";
+      window.SLIDES.forEach((s, i) => {
+        if (dayFilter && s.day !== dayFilter) return;
+        const hay = (s.t + " " + s.say + " " + s.note).toLowerCase();
+        if (q && !hay.includes(q)) return;
+        const div = document.createElement("div");
+        div.className = "slide-item" + (i === cur ? " active" : "");
+        div.innerHTML = `<span class="s-num">${s.n}</span><span>${s.t}</span>`;
+        div.onclick = () => { cur = i; renderList(); renderCenter(); };
+        wrap.appendChild(div);
+      });
+    }
+
+    function renderCenter() {
+      const s = window.SLIDES[cur];
+      document.getElementById("counterLbl").textContent = `Slide ${s.n} / ${window.SLIDES.length}`;
+      document.getElementById("btnPrev").disabled = cur === 0;
+      document.getElementById("btnNext").disabled = cur === window.SLIDES.length - 1;
+
+      document.getElementById("centerContent").innerHTML = `
+        <div class="slide-head">
+          <span class="day-badge ${s.day === 2 ? 'd2' : ''}">HARI KE-${s.day}</span>
+          <span style="font-size:13px;color:#94A3B8;font-weight:700;">Slide ${s.n} dari ${window.SLIDES.length}</span>
+        </div>
+        <h1 class="big-title">${s.t}</h1>
+        <div class="cue say">
+          <div class="cue-lbl">🗣️ Kalimat Siap Ucap (Profesional & Santai)</div>
+          <div class="cue-txt">${s.say}</div>
+        </div>
+        <div class="cue hook">
+          <div class="cue-lbl">🎯 Interaksi Peserta (Pustadin · DJPK · Puspensi)</div>
+          <div class="cue-txt">${s.hook}</div>
+        </div>
+        <div class="cue note">
+          <div class="cue-lbl">⚡ Pengingat Trainer</div>
+          <div class="cue-txt">${s.note}</div>
+        </div>
+      `;
+    }
+
+    function step(d) {
+      if (!window.SLIDES) return;
+      const n = cur + d;
+      if (n >= 0 && n < window.SLIDES.length) {
+        cur = n;
+        renderList();
+        renderCenter();
+      }
+    }
+
+    document.addEventListener("keydown", e => {
+      if (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA") return;
+      if (e.key === "ArrowRight") step(1);
+      else if (e.key === "ArrowLeft") step(-1);
+    });
+  </script>
+</body>
+</html>

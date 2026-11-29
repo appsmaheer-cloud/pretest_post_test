@@ -9,16 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #071222;
-      --card: #0F2038;
-      --card-2: #152B49;
-      --border: rgba(255, 255, 255, 0.11);
-      --teal: #2DD4BF;
-      --gold: #FBBF24;
-      --blue: #60A5FA;
-      --rose: #FB7185;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --card-2: #F1F5F9;
+      --border: #E2E8F0;
+      --teal: #0D9488;
+      --gold: #D97706;
+      --blue: #2563EB;
+      --rose: #E11D48;
+      --text: #0F172A;
+      --muted: #64748B;
       --fs: 16px;
     }
 
@@ -39,7 +39,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(7, 18, 34, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 10px 14px;
@@ -57,8 +57,8 @@
     .brand {
       font-size: 13px;
       font-weight: 800;
-      color: var(--teal);
-      letter-spacing: 0.2px;
+      color: #0B2241;
+      letter-spacing: -0.1px;
     }
 
     .top-btns {
@@ -70,7 +70,7 @@
     .mini-btn {
       background: var(--card-2);
       border: 1px solid var(--border);
-      color: var(--text);
+      color: #0B2241;
       font-family: inherit;
       font-size: 12px;
       font-weight: 700;
@@ -80,9 +80,9 @@
     }
 
     .mini-btn.sos {
-      background: rgba(251, 113, 133, 0.18);
-      border-color: rgba(251, 113, 133, 0.45);
-      color: #FDA4AF;
+      background: #FFF1F2;
+      border-color: #FECDD3;
+      color: #BE123C;
     }
 
     .jump-row {
@@ -94,9 +94,9 @@
 
     select {
       flex: 1;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: #0B2241;
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
@@ -117,7 +117,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .day-pill {
@@ -127,15 +127,15 @@
       letter-spacing: 0.6px;
       padding: 4px 11px;
       border-radius: 999px;
-      background: rgba(251, 191, 36, 0.16);
-      color: var(--gold);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
     }
 
     .day-pill.day2 {
-      background: rgba(45, 212, 191, 0.16);
-      color: var(--teal);
-      border-color: rgba(45, 212, 191, 0.35);
+      background: #CCFBF1;
+      color: #0F766E;
+      border-color: #99F6E4;
     }
 
     .slide-num {
@@ -149,7 +149,7 @@
       font-weight: 800;
       line-height: 1.28;
       margin-bottom: 12px;
-      color: #FFFFFF;
+      color: #0B2241;
     }
 
     .slide-preview {
@@ -157,8 +157,8 @@
       aspect-ratio: 16 / 9;
       object-fit: cover;
       border-radius: 14px;
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
       margin-bottom: 14px;
       background: #FFFFFF;
       display: block;
@@ -167,9 +167,10 @@
     .cue-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 16px;
       margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
     .cue-box.say { border-left: 4px solid var(--teal); }
@@ -194,11 +195,11 @@
     .cue-body {
       font-size: var(--fs);
       line-height: 1.62;
-      color: #E2E8F0;
+      color: #1E293B;
       white-space: pre-line;
     }
 
-    .cue-body b { color: #FFFFFF; }
+    .cue-body b { color: #0B2241; }
 
     /* Fixed Bottom Navigation */
     .bottom-nav {
@@ -207,7 +208,7 @@
       left: 0;
       right: 0;
       z-index: 35;
-      background: rgba(7, 18, 34, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       padding: 10px 14px 14px;
@@ -233,12 +234,12 @@
 
     .nav-btn.prev {
       background: var(--card-2);
-      color: var(--text);
+      color: #0B2241;
       border: 1px solid var(--border);
     }
 
     .nav-btn.next {
-      background: linear-gradient(135deg, #0D9488, #0284C7);
+      background: #0B2241;
       color: #FFFFFF;
     }
 
@@ -249,8 +250,8 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(3, 8, 18, 0.82);
-      backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -264,10 +265,11 @@
       max-width: 620px;
       max-height: 84vh;
       overflow-y: auto;
-      background: #0F2038;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
       border-radius: 22px;
       padding: 20px 18px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
     }
 
     .modal-head {
@@ -277,21 +279,22 @@
       margin-bottom: 14px;
     }
 
-    .modal-head h2 { font-size: 17px; color: #FDA4AF; }
+    .modal-head h2 { font-size: 17px; color: #0B2241; }
 
     .sos-item {
-      background: #152B49;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 13px 14px;
       margin-bottom: 10px;
       font-size: 13.5px;
       line-height: 1.55;
-      color: #E2E8F0;
+      color: #334155;
     }
 
     .sos-item strong {
       display: block;
-      color: var(--gold);
+      color: #0B2241;
       margin-bottom: 4px;
       font-size: 13px;
     }
